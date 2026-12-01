@@ -9,33 +9,43 @@ export const ResultsSection = () => {
 
   const galleryImages = [
     {
-      url: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80",
-      caption: "Alegría en la entrega de mochilas en la I.E. Padre Cocha, Río Nanay",
+      url: "/images/ninos-canoa-rio.jpg",
+      caption: "Escolares navegando en canoa hacia su escuela rural en la cuenca del Nanay",
       community: "Padre Cocha"
     },
     {
-      url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
-      caption: "Clase de lectura compartida en el aula rural de San Rafael",
-      community: "San Rafael"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80",
-      caption: "Estudiante de primaria con su primer libro de cuentos ilustrados",
+      url: "/images/aula-rural-clases.jpg",
+      caption: "Jornada de enseñanza en salón de madera multigrado de nuestra red rural",
       community: "Dos de Mayo"
     },
     {
-      url: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80",
-      caption: "Taller pedagógico con docentes de escuelas multigrado de la cuenca",
+      url: "/images/comunidad-bienvenida.webp",
+      caption: "Cálida bienvenida comunitaria con carteles hechos a mano en Loreto",
       community: "Santa Rosa"
     },
     {
-      url: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80",
-      caption: "Brigada de voluntarios clasificando materiales en el puerto de Bellavista",
-      community: "Puerto Nanay"
+      url: "/images/escuela-rural-patio.jpg",
+      caption: "Actividades educativas y recreativas en el patio de la escuela rural",
+      community: "San Rafael"
     },
     {
-      url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
-      caption: "Inauguración del rincón de lectura infantil en la comunidad de Orán",
+      url: "/images/rio-amazonas-aerea.jpg",
+      caption: "Vista aérea de las rutas fluviales amazónicas hacia los caseríos",
+      community: "Cuenca Amazonas"
+    },
+    {
+      url: "/images/ninos-jugando-comunidad.jpg",
+      caption: "Cultura viva, deporte e identidad comunitaria junto a la escuela",
+      community: "Timicuro Grande"
+    },
+    {
+      url: "/images/ninos-sonriendo-tronco.jpg",
+      caption: "Niños y niñas ribereños listos para aprender con nuevos materiales",
+      community: "Cuenca Nanay"
+    },
+    {
+      url: "/images/ninos-abrazados-aldea.jpg",
+      caption: "Hermandad y alegría frente a las viviendas sobre pilotes de la comunidad",
       community: "Orán"
     }
   ];
@@ -412,11 +422,11 @@ export const ResultsSection = () => {
         }
         .gallery-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 1.8rem;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 1.5rem;
           margin-bottom: 4rem;
         }
-        @media (max-width: 900px) {
+        @media (max-width: 1024px) {
           .gallery-grid {
             grid-template-columns: repeat(2, 1fr);
           }

@@ -17,7 +17,7 @@ export const COMMUNITIES = [
     mainNeeds: ["Libros ilustrados infantiles", "Mochilas impermeables", "Lámparas solares de estudio"],
     description: "Comunidad ribereña conocida por su tradición alfarera Kukama-Kukamiria. Su escuela alberga a niños de caseríos aledaños que navegan a diario en pequeñas canoas para estudiar.",
     teacher: "Prof. Manuel Shahuano",
-    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80",
+    image: "/images/ninos-canoa-rio.jpg",
     riverRoute: "Nanay medio",
     wishlistDetails: "35 mochilas de lona impermeable, 120 cuadernos cuadriculados de 100 hojas, 2 lámparas solares portátiles para el aula multigrado."
   },
@@ -34,7 +34,7 @@ export const COMMUNITIES = [
     mainNeeds: ["Kits de útiles escolares completos", "Pizarras acrílicas", "Cuentos en castellano y quechua del Pastaza"],
     description: "Ubicada en una ribera fértil pero con inundaciones estacionales que deterioran el material didáctico. Los maestros elaboran sus propios materiales con hojas secas por falta de cuadernos.",
     teacher: "Prof. Gladis Murayari",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+    image: "/images/escuela-rural-patio.jpg",
     riverRoute: "Bajo Amazonas",
     wishlistDetails: "195 kits escolares integrales, 4 pizarras acrílicas blancas con plumones recargables, botas de jebe para época de creciente."
   },
@@ -51,7 +51,7 @@ export const COMMUNITIES = [
     mainNeeds: ["Material de ciencias y microscopios básicos", "Diccionarios escolares", "Mobiliario (mesas grupales)"],
     description: "Población fronteriza aislada geográficamente del centro administrativo. Los docentes enfrentan desafíos para conseguir libros de consulta y experimentos prácticos para ciencias.",
     teacher: "Prof. Carlos Pizango",
-    image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80",
+    image: "/images/comunidad-bienvenida.webp",
     riverRoute: "Amazonas Frontera",
     wishlistDetails: "60 diccionarios de la lengua española, 15 lupas de campo botánico, papelotes y pinturas al temple para proyectos ambientales."
   },
@@ -68,7 +68,7 @@ export const COMMUNITIES = [
     mainNeeds: ["Cuadernos A4 y lápices de colores", "Botiquín escolar de emergencia", "Calzado impermeable escolar"],
     description: "Escuela unidocente donde una sola profesora atiende a los 6 grados de primaria en un único salón de madera sobre pilotes. Todo apoyo en material didáctico multiplica su impacto.",
     teacher: "Prof. Nery Tapullima",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80",
+    image: "/images/aula-rural-clases.jpg",
     riverRoute: "Cuenca del Ucayali",
     wishlistDetails: "140 pares de botas/zapatillas resistentes, 300 cuadernos rayados y cuadriculados, botiquín completo para picaduras y cortes."
   },
@@ -85,7 +85,7 @@ export const COMMUNITIES = [
     mainNeeds: ["Enciclopedias de biodiversidad amazónica", "Reglas y compases geométricos", "Lápices y gomas"],
     description: "Comunidad enfocada en el cultivo de camu camu y yuca. Su escuela rural impulsa proyectos agrícolas pero carece de textos de apoyo y material geométrico para los estudiantes.",
     teacher: "Prof. Jorge Inuma",
-    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+    image: "/images/ninos-abrazados-aldea.jpg",
     riverRoute: "Amazonas Centro",
     wishlistDetails: "70 juegos de escuadras y compases, 40 libros de flora y fauna amazónica para niños, papel bond para exámenes."
   },
@@ -102,7 +102,7 @@ export const COMMUNITIES = [
     mainNeeds: ["Cuentos infantiles ilustrados", "Juegos didácticos de matemáticas", "Tijeras y gomas para manualidades"],
     description: "Ubicada en una cocha de aguas negras del río Nanay. Los niños conservan el dialecto originario y necesitan materiales visuales y didácticos para afianzar la lectoescritura bilingüe.",
     teacher: "Prof. Carmen Ahuanari",
-    image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/ninos-jugando-comunidad.jpg",
     riverRoute: "Nanay Alto",
     wishlistDetails: "Juegos de bloques lógicos matemáticos, 50 libros de cuentos con ilustraciones grandes, 80 estuches de colores y témperas."
   }
@@ -210,7 +210,7 @@ export const CAMPAIGNS = [
     target: "1,500 mochilas con útiles completos para el nuevo año lectivo",
     riverLocation: "Cuencas del Río Nanay e Itaya",
     description: "Recolección intensiva de mochilas impermeables y kits escolares para 6 escuelas rurales antes del inicio del año escolar en marzo.",
-    image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80",
+    image: "/images/rio-amazonas-aerea.jpg",
     milestone: "Próxima expedición fluvial: 15 de Enero 2027"
   },
   {
@@ -223,7 +223,7 @@ export const CAMPAIGNS = [
     target: "Implementar 5 bibliotecas comunitarias con 2,000 libros",
     riverLocation: "Bajo Amazonas (Iquitos hasta Orán)",
     description: "Instalación de estantes de madera local tratada, alfombras de fibra vegetal y más de 400 libros por comunidad para crear espacios mágicos de lectura.",
-    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80",
+    image: "/images/aula-rural-clases.jpg",
     milestone: "Carpintería de estantes en coordinación con artesanos locales"
   },
   {
@@ -236,7 +236,7 @@ export const CAMPAIGNS = [
     target: "100 lámparas solares para familias de escolares",
     riverLocation: "Comunidad Dos de Mayo y alrededores",
     description: "Entrega de kits de iluminación fotovoltaica domiciliaria para que los niños puedan repasar sus lecciones al anochecer sin inhalar humo de kerosene.",
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80",
+    image: "/images/escuela-rural-patio.jpg",
     milestone: "Alianza con proveedores de paneles solares certificados"
   }
 ];

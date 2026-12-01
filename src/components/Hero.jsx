@@ -139,8 +139,8 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
             {/* Main image card */}
             <div className="hero-img-frame">
               <img
-                src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85"
-                alt="Niños de comunidades amazónicas de Loreto con materiales escolares"
+                src="/images/ninos-sonriendo-tronco.jpg"
+                alt="Niños de comunidades amazónicas de Loreto sonriendo juntos"
                 className="hero-img"
               />
               <div className="hero-img-gradient" />

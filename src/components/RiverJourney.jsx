@@ -16,7 +16,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
       teacher: "Equipo de Voluntarios en Puerto",
       suppliesNeeded: "Combustible fluvial, toldos impermeables y cajas selladas",
       quote: "Desde aquí zarpan las embarcaciones con los cargamentos de esperanza hacia las comunidades más apartadas.",
-      image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=700&q=80",
+      image: "/images/rio-amazonas-aerea.jpg",
       distancePct: 5
     },
     {
@@ -30,7 +30,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
       teacher: "Prof. Manuel Shahuano",
       suppliesNeeded: "35 mochilas impermeables, 120 cuadernos, lámparas solares",
       quote: "Los niños navegan cada mañana en canoa. Verlos recibir sus libros es la mayor recompensa para un docente rural.",
-      image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=700&q=80",
+      image: "/images/ninos-canoa-rio.jpg",
       distancePct: 24
     },
     {
@@ -44,7 +44,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
       teacher: "Prof. Gladis Murayari",
       suppliesNeeded: "195 kits escolares integrales y 4 pizarras acrílicas",
       quote: "Las inundaciones de creciente dañan los cuadernos. Necesitamos mochilas que mantengan los útiles secos.",
-      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80",
+      image: "/images/escuela-rural-patio.jpg",
       distancePct: 44
     },
     {
@@ -58,7 +58,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
       teacher: "Prof. Jorge Inuma",
       suppliesNeeded: "Cuentos infantiles ilustrados y enciclopedias amazónicas",
       quote: "Impulsamos huertos escolares pero nos faltan libros de consulta para que los chicos investiguen.",
-      image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80",
+      image: "/images/ninos-abrazados-aldea.jpg",
       distancePct: 65
     },
     {
@@ -72,7 +72,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
       teacher: "Prof. Nery Tapullima",
       suppliesNeeded: "Calzado escolar resistente, botiquín comunal y cuadernos",
       quote: "Enseño a 6 grados en un solo salón de madera. Todo cuaderno y color aquí se cuida como un tesoro.",
-      image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80",
+      image: "/images/aula-rural-clases.jpg",
       distancePct: 83
     },
     {
@@ -86,7 +86,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
       teacher: "Prof. Carlos Pizango",
       suppliesNeeded: "Material didáctico para ciencias, diccionarios y lupas",
       quote: "Hacer patria en la frontera de Loreto es educar con dignidad a nuestros niños ribereños.",
-      image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80",
+      image: "/images/comunidad-bienvenida.webp",
       distancePct: 98
     }
   ];
