@@ -4,293 +4,175 @@ import { IconBoat, IconCalendar, IconHeart } from './Icons';
 
 export const CampaignsSection = ({ onParticipateCampaign }) => {
   const steps = [
-    {
-      step: "01",
-      title: "Recolección y Acopio",
-      desc: "Recepción de materiales en nuestros centros de Iquitos y Lima. Clasificación rigurosa por grado y necesidad."
-    },
-    {
-      step: "02",
-      title: "Protección Tropical",
-      desc: "Empaquetado hermético en plástico resistente y fundas impermeables para soportar lluvias y el oleaje fluvial."
-    },
-    {
-      step: "03",
-      title: "Navegación Fluvial",
-      desc: "Zarpe en lanchas 'peque-peque' y embarcaciones comunitarias contratadas junto a brigadas de voluntarios."
-    },
-    {
-      step: "04",
-      title: "Entrega y Talleres",
-      desc: "Llegada al caserío: entrega nominal a cada escolar, lectura comunitaria, dinámicas lúdicas y acta con el Apu."
-    }
+    { step: '01', title: 'Recolección y Acopio', desc: 'Recepción y clasificación por grado escolar en Iquitos y Lima.' },
+    { step: '02', title: 'Protección Tropical', desc: 'Empaquetado hermético impermeable contra lluvia y oleaje fluvial.' },
+    { step: '03', title: 'Navegación Fluvial', desc: 'Zarpe en lanchas peque-peque junto a brigadas de voluntarios.' },
+    { step: '04', title: 'Entrega y Talleres', desc: 'Entrega nominal al escolar, lectura compartida y acta con el Apu.' },
   ];
 
   return (
-    <section id="campanas" className="campaigns-section section-padding">
+    <section id="campanas" className="campaigns-editorial section-padding">
       <div className="container">
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">
-            <IconBoat size={16} />
-            <span>Nuestras Campañas</span>
-          </span>
-          <h2 className="section-title">
-            De la ciudad al corazón de la selva: cada campaña es una fiesta
-          </h2>
-          <p className="section-subtitle">
-            Conoce el cronograma de actividades de recolección, preparación y expedición por las cuencas amazónicas. Tú puedes sumarte en cualquier etapa.
+        <div className="editorial-header">
+          <div>
+            <span className="editorial-kicker">07 · Campañas Activas</span>
+            <h2 className="editorial-title">
+              De la ciudad al corazón de la selva: <em>cada entrega es fiesta</em>
+            </h2>
+          </div>
+          <p className="editorial-lead">
+            Sigue el ciclo completo de nuestras brigadas — desde el acopio hasta los talleres en comunidad — y únete a la próxima expedición.
           </p>
         </div>
 
-        {/* 4 Steps Lifecycle */}
-        <div className="campaign-steps-strip">
-          {steps.map((st, idx) => (
-            <div key={idx} className="campaign-step-item">
-              <span className="step-num">{st.step}</span>
-              <h4 className="step-title">{st.title}</h4>
-              <p className="step-desc">{st.desc}</p>
+        {/* 4-Step Editorial Process Strip */}
+        <div className="process-ribbon">
+          {steps.map(st => (
+            <div key={st.step} className="process-step">
+              <span className="proc-num">{st.step}</span>
+              <h4>{st.title}</h4>
+              <p>{st.desc}</p>
             </div>
           ))}
         </div>
 
-        {/* Active Campaigns Cards */}
-        <div className="campaigns-grid">
-          {CAMPAIGNS.map((camp) => (
-            <div key={camp.id} className="campaign-card card-base">
-              <div className="camp-img-box">
-                <img
-                  src={camp.image}
-                  alt={camp.title}
-                  className="camp-img"
-                  loading="lazy"
-                />
-                <span className={`camp-status-badge ${camp.statusColor}`}>
-                  {camp.status}
-                </span>
+        {/* Campaigns Cards */}
+        <div className="camp-grid">
+          {CAMPAIGNS.map(camp => (
+            <article key={camp.id} className="camp-card">
+              <div className="camp-media">
+                <img src={camp.image} alt={camp.title} loading="lazy" />
+                <div className="camp-scrim" />
+                <span className="camp-pill">{camp.status}</span>
+                <span className="camp-pct-badge">{camp.progress}%</span>
               </div>
 
               <div className="camp-body">
-                <div className="camp-date-meta">
-                  <IconCalendar size={15} />
+                <div className="camp-dates">
+                  <IconCalendar size={14} />
                   <span>{camp.dates}</span>
                 </div>
-
                 <h3 className="camp-title">{camp.title}</h3>
                 <p className="camp-desc">{camp.description}</p>
 
-                <div className="camp-milestone-box">
-                  <IconBoat size={16} className="camp-boat-icon" />
+                <div className="camp-route-box">
+                  <IconBoat size={16} />
                   <div>
                     <strong>{camp.riverLocation}</strong>
                     <span>{camp.milestone}</span>
                   </div>
                 </div>
 
-                {/* Progress bar */}
-                <div className="camp-progress-wrap">
-                  <div className="camp-progress-labels">
-                    <span>Avance de la meta</span>
-                    <strong>{camp.progress}%</strong>
+                <div className="camp-bar-wrap">
+                  <div className="camp-bar-track">
+                    <div className="camp-bar-fill" style={{ width: `${camp.progress}%` }} />
                   </div>
-                  <div className="camp-track">
-                    <div
-                      className="camp-fill"
-                      style={{ width: `${camp.progress}%` }}
-                    ></div>
-                  </div>
-                  <span className="camp-target-text">{camp.target}</span>
+                  <small>{camp.target}</small>
                 </div>
 
                 <button
                   type="button"
-                  className="btn btn-outline btn-sm camp-btn w-full"
+                  className="btn btn-primary btn-sm w-full"
                   onClick={() => onParticipateCampaign(camp)}
                 >
-                  <IconHeart size={16} fill={true} />
+                  <IconHeart size={15} fill={true} />
                   <span>Sumarme a esta campaña</span>
                 </button>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
 
       <style>{`
-        .campaigns-section {
-          background-color: #ffffff;
+        .campaigns-editorial { background-color: var(--c-white); }
+
+        .process-ribbon {
+          display: grid; grid-template-columns: repeat(4, 1fr);
+          background: var(--bg-cream);
+          border: 1px solid var(--line-dark);
+          border-radius: 22px;
+          overflow: hidden;
+          margin-bottom: 3.5rem;
         }
-        .campaign-steps-strip {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 1.5rem;
-          margin-bottom: 4rem;
-          background: #faf7f2;
-          padding: 2.2rem 2rem;
-          border-radius: var(--radius-xl);
-          border: 1px solid var(--border-light);
+        @media (max-width: 900px) { .process-ribbon { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 540px) { .process-ribbon { grid-template-columns: 1fr; } }
+
+        .process-step {
+          padding: 2rem 1.6rem;
+          border-right: 1px solid var(--line-dark);
         }
+        .process-step:last-child { border-right: none; }
         @media (max-width: 900px) {
-          .campaign-steps-strip {
-            grid-template-columns: repeat(2, 1fr);
-          }
+          .process-step:nth-child(2) { border-right: none; }
+          .process-step { border-bottom: 1px solid var(--line-dark); }
         }
-        @media (max-width: 540px) {
-          .campaign-steps-strip {
-            grid-template-columns: 1fr;
-          }
+        .proc-num {
+          display: block; font-family: var(--font-h); font-style: italic;
+          font-size: 2rem; font-weight: 800; color: var(--c-terracotta);
+          line-height: 1; margin-bottom: 0.75rem;
         }
-        .campaign-step-item {
-          display: flex;
-          flex-direction: column;
-          gap: 0.4rem;
-        }
-        .step-num {
-          font-family: var(--font-heading);
-          font-size: 2rem;
-          font-weight: 800;
-          color: var(--color-forest);
-          line-height: 1;
-        }
-        .step-title {
-          font-size: 1.15rem;
-          color: var(--color-primary-dark);
-        }
-        .step-desc {
-          font-size: 0.85rem;
-          color: var(--text-muted);
-          line-height: 1.5;
-        }
-        .campaigns-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
+        .process-step h4 { font-size: 1.08rem; color: var(--ink); margin-bottom: 0.4rem; }
+        .process-step p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; }
+
+        .camp-grid {
+          display: grid; grid-template-columns: repeat(3, 1fr);
           gap: 2rem;
         }
-        @media (max-width: 992px) {
-          .campaigns-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (max-width: 680px) {
-          .campaigns-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-        .campaign-card {
-          display: flex;
-          flex-direction: column;
+        @media (max-width: 1024px) { .camp-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 680px)  { .camp-grid { grid-template-columns: 1fr; } }
+
+        .camp-card {
+          display: flex; flex-direction: column;
+          background: var(--bg-ivory);
+          border: 1px solid var(--line-dark);
+          border-radius: 24px;
           overflow: hidden;
+          transition: all 0.4s var(--ease);
         }
-        .camp-img-box {
-          position: relative;
-          height: 210px;
-          overflow: hidden;
+        .camp-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-editorial); }
+
+        .camp-media { position: relative; height: 220px; overflow: hidden; }
+        .camp-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+        .camp-card:hover .camp-media img { transform: scale(1.06); }
+        .camp-scrim {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(7,24,15,0.2) 0%, rgba(7,24,15,0.75) 100%);
         }
-        .camp-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: transform 0.5s ease;
+        .camp-pill {
+          position: absolute; top: 1rem; left: 1rem;
+          background: rgba(255, 255, 255, 0.94); color: var(--ink);
+          font-size: 0.74rem; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 999px;
         }
-        .campaign-card:hover .camp-img {
-          transform: scale(1.05);
+        .camp-pct-badge {
+          position: absolute; bottom: 0.9rem; right: 1rem;
+          font-family: var(--font-h); font-size: 1.75rem; font-weight: 800;
+          color: var(--c-gold-bright); line-height: 1;
         }
-        .camp-status-badge {
-          position: absolute;
-          top: 14px;
-          right: 14px;
-          font-size: 0.78rem;
-          font-weight: 700;
-          padding: 0.35rem 0.8rem;
-          border-radius: var(--radius-full);
-          box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
+
         .camp-body {
-          padding: 1.8rem;
-          display: flex;
-          flex-direction: column;
-          flex-grow: 1;
+          padding: 1.6rem; display: flex; flex-direction: column; flex-grow: 1; gap: 0.85rem;
         }
-        .camp-date-meta {
-          display: flex;
-          align-items: center;
-          gap: 0.45rem;
-          font-size: 0.8rem;
-          font-weight: 700;
-          color: var(--color-terracotta);
-          margin-bottom: 0.6rem;
-          text-transform: uppercase;
-          letter-spacing: 0.03em;
+        .camp-dates {
+          display: inline-flex; align-items: center; gap: 0.4rem;
+          font-size: 0.78rem; font-weight: 700; color: var(--c-emerald);
         }
-        .camp-title {
-          font-size: 1.3rem;
-          color: var(--color-primary-dark);
-          line-height: 1.3;
-          margin-bottom: 0.6rem;
+        .camp-title { font-size: 1.3rem; color: var(--ink); line-height: 1.2; }
+        .camp-desc { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.55; flex-grow: 1; }
+
+        .camp-route-box {
+          display: flex; align-items: flex-start; gap: 0.65rem;
+          background: var(--c-white); border: 1px solid var(--line-dark);
+          padding: 0.8rem 0.95rem; border-radius: 12px;
         }
-        .camp-desc {
-          font-size: 0.88rem;
-          color: var(--text-muted);
-          line-height: 1.55;
-          margin-bottom: 1.2rem;
-          flex-grow: 1;
-        }
-        .camp-milestone-box {
-          background-color: #faf7f2;
-          padding: 0.85rem 1rem;
-          border-radius: var(--radius-md);
-          display: flex;
-          align-items: flex-start;
-          gap: 0.75rem;
-          margin-bottom: 1.2rem;
-        }
-        .camp-boat-icon {
-          color: var(--color-forest);
-          flex-shrink: 0;
-          margin-top: 2px;
-        }
-        .camp-milestone-box strong {
-          display: block;
-          font-size: 0.86rem;
-          color: var(--color-primary-dark);
-        }
-        .camp-milestone-box span {
-          font-size: 0.78rem;
-          color: var(--text-muted);
-        }
-        .camp-progress-wrap {
-          margin-bottom: 1.4rem;
-        }
-        .camp-progress-labels {
-          display: flex;
-          justify-content: space-between;
-          font-size: 0.82rem;
-          margin-bottom: 0.4rem;
-        }
-        .camp-progress-labels strong {
-          color: var(--color-forest);
-        }
-        .camp-track {
-          height: 8px;
-          background-color: #e5ded5;
-          border-radius: var(--radius-full);
-          overflow: hidden;
-          margin-bottom: 0.4rem;
-        }
-        .camp-fill {
-          height: 100%;
-          background: linear-gradient(90deg, var(--color-sage) 0%, var(--color-forest) 100%);
-          border-radius: var(--radius-full);
-        }
-        .camp-target-text {
-          font-size: 0.78rem;
-          color: var(--color-forest);
-          font-weight: 600;
-          display: block;
-        }
-        .camp-btn {
-          margin-top: auto;
-        }
+        .camp-route-box svg { color: var(--c-emerald); margin-top: 2px; flex-shrink: 0; }
+        .camp-route-box strong { display: block; font-size: 0.82rem; color: var(--ink); }
+        .camp-route-box span { font-size: 0.76rem; color: var(--ink-muted); }
+
+        .camp-bar-wrap { margin-bottom: 0.4rem; }
+        .camp-bar-track { height: 7px; background: var(--bg-sand); border-radius: 999px; overflow: hidden; margin-bottom: 0.4rem; }
+        .camp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--c-emerald), var(--c-gold)); border-radius: 999px; }
+        .camp-bar-wrap small { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.35; display: block; }
       `}</style>
     </section>
   );

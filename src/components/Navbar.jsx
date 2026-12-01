@@ -3,22 +3,28 @@ import { IconSprout, IconMenu, IconClose, IconHeart } from './Icons';
 
 export const Navbar = ({ onOpenHelpModal, activeSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 40);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
     { href: '#inicio',       label: 'Inicio' },
     { href: '#mision',       label: 'Misión' },
-    { href: '#ruta-fluvial', label: 'Ruta Fluvial' },
+    { href: '#ruta-fluvial', label: 'Ruta' },
     { href: '#comunidades',  label: 'Comunidades' },
-    { href: '#necesidades',  label: 'Necesidades' },
+    { href: '#necesidades',  label: 'Útiles' },
     { href: '#voluntariado', label: 'Voluntariado' },
-    { href: '#donaciones',   label: 'Donaciones' },
+    { href: '#donaciones',   label: 'Donar' },
     { href: '#campanas',     label: 'Campañas' },
     { href: '#resultados',   label: 'Resultados' },
     { href: '#contacto',     label: 'Contacto' },
@@ -29,72 +35,82 @@ export const Navbar = ({ onOpenHelpModal, activeSection }) => {
     setMobileMenuOpen(false);
     const el = document.querySelector(href);
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   };
 
   return (
-    <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="container nav-inner">
-        {/* Brand */}
-        <a href="#inicio" className="nav-brand" onClick={e => handleLinkClick(e, '#inicio')}>
-          <div className="nav-logo-box">
-            <IconSprout size={22} />
-          </div>
-          <div className="nav-logo-text">
-            <span className="nav-logo-title">RAÍCES DEL FUTURO</span>
-            <span className="nav-logo-sub">Loreto · Amazonía Peruana</span>
-          </div>
-        </a>
+    <header className={`nav-shell ${isScrolled ? 'is-floating' : ''}`}>
+      {/* River journey scroll progress thread */}
+      <div className="scroll-progress-track">
+        <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
+      </div>
 
-        {/* Desktop nav */}
-        <nav className="desktop-nav">
-          {navLinks.map(l => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={e => handleLinkClick(e, l.href)}
-              className={`nav-link ${activeSection === l.href.replace('#', '') ? 'active' : ''}`}
+      <div className={`nav-bar ${isScrolled ? 'floating-pill' : 'full-bar'}`}>
+        <div className="nav-inner">
+          {/* Brand */}
+          <a href="#inicio" className="nav-brand" onClick={e => handleLinkClick(e, '#inicio')}>
+            <div className="nav-emblem">
+              <IconSprout size={20} />
+            </div>
+            <div className="nav-wordmark">
+              <span className="wordmark-main">RAÍCES DEL FUTURO</span>
+              <span className="wordmark-sub">Loreto · Amazonía</span>
+            </div>
+          </a>
+
+          {/* Desktop Navigation */}
+          <nav className="desktop-nav">
+            {navLinks.map(l => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={e => handleLinkClick(e, l.href)}
+                className={`nav-item ${activeSection === l.href.replace('#', '') ? 'active' : ''}`}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Actions */}
+          <div className="nav-right">
+            <button type="button" className="btn btn-gold btn-sm nav-cta" onClick={onOpenHelpModal}>
+              <IconHeart size={14} fill={true} />
+              <span>Quiero ayudar</span>
+            </button>
+            <button
+              type="button"
+              className="nav-burger"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Abrir menú"
             >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Actions */}
-        <div className="nav-actions">
-          <button type="button" className="btn btn-accent btn-sm nav-cta" onClick={onOpenHelpModal}>
-            <IconHeart size={15} fill={true} />
-            <span>Ayudar</span>
-          </button>
-          <button
-            type="button"
-            className="nav-burger"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Menú"
-          >
-            {mobileMenuOpen ? <IconClose size={24} /> : <IconMenu size={24} />}
-          </button>
+              {mobileMenuOpen ? <IconClose size={22} /> : <IconMenu size={22} />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile Fullscreen Drawer */}
       {mobileMenuOpen && (
-        <div className="mobile-drawer">
-          {navLinks.map(l => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={e => handleLinkClick(e, l.href)}
-              className="mobile-link"
-            >
-              {l.label}
-            </a>
-          ))}
+        <div className="mobile-overlay">
+          <div className="mobile-menu-list">
+            {navLinks.map((l, idx) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={e => handleLinkClick(e, l.href)}
+                className="mobile-nav-link"
+              >
+                <span className="m-idx">0{idx + 1}</span>
+                <span>{l.label}</span>
+              </a>
+            ))}
+          </div>
           <button
             type="button"
-            className="btn btn-accent w-full"
+            className="btn btn-gold btn-lg w-full"
             onClick={() => { setMobileMenuOpen(false); onOpenHelpModal(); }}
           >
             <IconHeart size={18} fill={true} />
@@ -104,119 +120,118 @@ export const Navbar = ({ onOpenHelpModal, activeSection }) => {
       )}
 
       <style>{`
-        .navbar {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+        .nav-shell {
+          position: fixed;
+          top: 0; left: 0; right: 0;
+          z-index: 999;
+          transition: padding 0.4s var(--ease);
           padding: 0;
-          transition: all 0.4s ease;
+        }
+        .nav-shell.is-floating { padding: 0.75rem 1.5rem 0; }
+        @media (max-width: 640px) { .nav-shell.is-floating { padding: 0.5rem 0.75rem 0; } }
+
+        .scroll-progress-track {
+          position: fixed; top: 0; left: 0; right: 0;
+          height: 3px; background: rgba(255, 255, 255, 0.08);
+          z-index: 1001;
+        }
+        .scroll-progress-bar {
+          height: 100%;
+          background: linear-gradient(90deg, var(--c-sage), var(--c-gold-bright), var(--c-terracotta));
+          transition: width 0.1s linear;
+        }
+
+        .nav-bar {
+          margin: 0 auto;
+          transition: all 0.45s var(--ease);
+        }
+        .nav-bar.full-bar {
+          max-width: 1320px;
+          padding: 0 2.25rem;
           background: transparent;
         }
-        .navbar.scrolled {
-          background: rgba(5,15,9,0.95);
+        .nav-bar.floating-pill {
+          max-width: 1240px;
+          padding: 0 1.4rem;
+          background: rgba(7, 24, 15, 0.88);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
-          border-bottom: 1px solid rgba(78,203,132,0.15);
-          box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+          border: 1px solid rgba(183, 240, 207, 0.2);
+          border-radius: 999px;
+          box-shadow: 0 20px 50px rgba(4, 15, 9, 0.45);
         }
+        @media (max-width: 640px) { .nav-bar.full-bar { padding: 0 1.25rem; } }
+
         .nav-inner {
-          display: flex; align-items: center;
-          justify-content: space-between;
-          height: 80px; gap: 1rem;
+          display: flex; align-items: center; justify-content: space-between;
+          height: 74px; gap: 1rem;
         }
+        .floating-pill .nav-inner { height: 64px; }
 
-        /* Brand */
-        .nav-brand {
-          display: flex; align-items: center; gap: 0.75rem; text-decoration: none; flex-shrink: 0;
-        }
-        .nav-logo-box {
-          width: 40px; height: 40px; border-radius: 10px;
-          background: linear-gradient(135deg, #22a05a, #4ecb84);
+        .nav-brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+        .nav-emblem {
+          width: 38px; height: 38px; border-radius: 50%;
+          background: linear-gradient(135deg, var(--c-gold) 0%, var(--c-gold-bright) 100%);
+          color: var(--bg-jungle);
           display: flex; align-items: center; justify-content: center;
-          color: #ffffff;
-          box-shadow: 0 4px 16px rgba(34,160,90,0.4);
+          box-shadow: 0 4px 16px rgba(230, 168, 46, 0.35);
         }
-        .nav-logo-title {
-          display: block;
-          font-family: var(--font-h);
-          font-weight: 800; font-size: 1.1rem;
-          color: #ffffff; line-height: 1.1;
-          letter-spacing: -0.01em;
+        .wordmark-main {
+          display: block; font-family: var(--font-h); font-weight: 800;
+          font-size: 1.05rem; color: #ffffff; letter-spacing: -0.01em; line-height: 1.05;
         }
-        .nav-logo-sub {
-          display: block;
-          font-size: 0.65rem; font-weight: 700;
-          color: rgba(78,203,132,0.9);
-          text-transform: uppercase; letter-spacing: 0.06em;
+        .wordmark-sub {
+          display: block; font-size: 0.64rem; font-weight: 700;
+          color: var(--c-mint); text-transform: uppercase; letter-spacing: 0.12em;
         }
 
-        /* Desktop nav */
         .desktop-nav {
-          display: flex; align-items: center; gap: 0.1rem; flex-grow: 1;
-          justify-content: center;
+          display: flex; align-items: center; gap: 0.15rem;
         }
-        @media (max-width: 1100px) { .desktop-nav { display: none; } }
+        @media (max-width: 1120px) { .desktop-nav { display: none; } }
 
-        .nav-link {
-          font-size: 0.84rem; font-weight: 600;
-          color: rgba(255,255,255,0.65);
-          padding: 0.4rem 0.75rem;
-          border-radius: 8px;
-          transition: all 0.2s ease;
-          position: relative;
+        .nav-item {
+          font-size: 0.82rem; font-weight: 600;
+          color: rgba(255, 255, 255, 0.72);
+          padding: 0.42rem 0.68rem; border-radius: 999px;
+          transition: all 0.25s ease;
         }
-        .nav-link:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
-        .nav-link.active {
-          color: #4ecb84;
-          background: rgba(78,203,132,0.12);
-        }
-        .nav-link.active::after {
-          content: '';
-          position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
-          width: 20px; height: 2px;
-          background: #4ecb84;
-          border-radius: 2px;
+        .nav-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+        .nav-item.active {
+          color: var(--bg-jungle);
+          background: var(--c-mint);
+          font-weight: 800;
         }
 
-        /* Actions */
-        .nav-actions { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
-        .nav-cta { padding: 0.6rem 1.2rem; }
+        .nav-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+        .nav-cta { padding: 0.58rem 1.15rem; font-size: 0.82rem; }
 
         .nav-burger {
           display: none;
-          background: rgba(255,255,255,0.1);
-          border: 1px solid rgba(255,255,255,0.15);
-          color: #ffffff;
-          border-radius: 8px;
-          padding: 0.4rem;
-          cursor: pointer;
-          transition: all 0.2s ease;
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: #ffffff; border-radius: 50%;
+          width: 40px; height: 40px; cursor: pointer;
+          align-items: center; justify-content: center;
         }
-        .nav-burger:hover { background: rgba(255,255,255,0.18); }
-        @media (max-width: 1100px) { .nav-burger { display: flex; align-items: center; } }
+        @media (max-width: 1120px) { .nav-burger { display: flex; } }
 
-        /* Mobile drawer */
-        .mobile-drawer {
-          position: fixed;
-          top: 80px; left: 0; right: 0; bottom: 0;
-          background: rgba(5,15,9,0.98);
+        .mobile-overlay {
+          position: fixed; inset: 0; top: 76px;
+          background: rgba(7, 24, 15, 0.98);
           backdrop-filter: blur(24px);
-          padding: 2rem 1.5rem 3rem;
-          overflow-y: auto;
-          border-top: 1px solid rgba(78,203,132,0.15);
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-          animation: fadeIn 0.2s ease-out;
+          padding: 1.5rem 1.5rem 2.5rem;
+          display: flex; flex-direction: column; justify-content: space-between;
+          overflow-y: auto; animation: fadeIn 0.25s ease-out;
         }
-        .mobile-link {
-          font-size: 1.15rem;
-          font-weight: 700;
-          color: rgba(255,255,255,0.8);
-          padding: 0.8rem 0;
-          border-bottom: 1px solid rgba(255,255,255,0.08);
-          transition: color 0.2s ease;
+        .mobile-menu-list { display: flex; flex-direction: column; margin-bottom: 1.5rem; }
+        .mobile-nav-link {
+          display: flex; align-items: baseline; gap: 1rem;
+          padding: 0.85rem 0;
+          border-bottom: 1px solid rgba(183, 240, 207, 0.12);
+          font-family: var(--font-h); font-size: 1.35rem; color: #ffffff;
         }
-        .mobile-link:hover { color: #4ecb84; }
-        .w-full { width: 100%; }
+        .m-idx { font-family: var(--font-b); font-size: 0.72rem; color: var(--c-gold-bright); font-weight: 800; }
       `}</style>
     </header>
   );

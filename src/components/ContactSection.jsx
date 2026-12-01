@@ -3,7 +3,7 @@ import { FAQS } from '../data/mockData';
 import { IconMail, IconPhone, IconMapPin, IconCheck } from './Icons';
 
 export const ContactSection = () => {
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState('faq-1');
   const [contactForm, setContactForm] = useState({
     name: '',
     email: '',
@@ -12,317 +12,215 @@ export const ContactSection = () => {
   });
   const [formSent, setFormSent] = useState(false);
 
-  const toggleFaq = (id) => {
-    setOpenFaq(openFaq === id ? null : id);
-  };
-
   const handleContactSubmit = (e) => {
     e.preventDefault();
     if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()) {
-      alert("Por favor completa todos los campos del formulario.");
+      alert('Por favor completa todos los campos del formulario.');
       return;
     }
     setFormSent(true);
     setTimeout(() => {
       setFormSent(false);
-      setContactForm({
-        name: '',
-        email: '',
-        subject: 'informacion',
-        message: ''
-      });
+      setContactForm({ name: '', email: '', subject: 'informacion', message: '' });
     }, 4000);
   };
 
   return (
-    <section id="contacto" className="contact-section section-padding">
+    <section id="contacto" className="contact-editorial section-padding">
       <div className="container">
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">
-            <IconMail size={16} />
-            <span>Contacto y Preguntas Frecuentes</span>
-          </span>
-          <h2 className="section-title">
-            Estamos a tu disposición para sembrar juntos
-          </h2>
-          <p className="section-subtitle">
-            ¿Tienes dudas sobre cómo colaborar, enviar donaciones o sumarte a una expedición fluvial? Escríbenos o visítanos en Iquitos.
+        <div className="editorial-header">
+          <div>
+            <span className="editorial-kicker">09 · Contacto y Dudas</span>
+            <h2 className="editorial-title">
+              Conversemos para <em>sembrar juntos</em>
+            </h2>
+          </div>
+          <p className="editorial-lead">
+            ¿Quieres coordinar una donación institucional, sumarte a un zarpe o registrar una nueva escuela rural en Loreto? Escríbenos directo.
           </p>
         </div>
 
-        {/* Top Info Cards */}
-        <div className="contact-info-grid">
-          <div className="contact-card card-base">
-            <div className="contact-icon-box">
-              <IconMapPin size={24} />
+        {/* Architectural 3-Column Info Strip */}
+        <div className="contact-strip">
+          <div className="c-cell">
+            <div className="c-ico"><IconMapPin size={20} /></div>
+            <div>
+              <small>Sede Central Iquitos</small>
+              <strong>Jr. Putumayo N° 458, Loreto</strong>
+              <span>A 2 cuadras de la Plaza de Armas</span>
             </div>
-            <h4>Sede Central en Iquitos</h4>
-            <p>Jr. Putumayo N° 458, Iquitos, Loreto, Perú</p>
-            <span className="contact-note">A 2 cuadras de la Plaza de Armas</span>
           </div>
-
-          <div className="contact-card card-base">
-            <div className="contact-icon-box">
-              <IconPhone size={24} />
+          <div className="c-cell">
+            <div className="c-ico"><IconPhone size={20} /></div>
+            <div>
+              <small>WhatsApp y Coordinación</small>
+              <strong>+51 982 451 092</strong>
+              <span>Lunes a Sábado · 8:00 am – 7:00 pm</span>
             </div>
-            <h4>WhatsApp y Teléfono</h4>
-            <p><strong>+51 982 451 092</strong></p>
-            <span className="contact-note">Atención de Lunes a Sábado 8am – 7pm</span>
           </div>
-
-          <div className="contact-card card-base">
-            <div className="contact-icon-box">
-              <IconMail size={24} />
+          <div className="c-cell">
+            <div className="c-ico"><IconMail size={20} /></div>
+            <div>
+              <small>Correo Institucional</small>
+              <strong>contacto@raicesdelfuturo.org.pe</strong>
+              <span>Respuesta garantizada en 24h</span>
             </div>
-            <h4>Correo Institucional</h4>
-            <p><strong>contacto@raicesdelfuturo.org.pe</strong></p>
-            <span className="contact-note">Respuesta en menos de 24 horas</span>
           </div>
         </div>
 
-        {/* Dual Layout: Contact Form & FAQ Accordion */}
-        <div className="contact-faq-grid">
+        <div className="contact-split">
           {/* Form */}
-          <div className="contact-form-card card-base">
-            <h3>Envíanos un mensaje directo</h3>
-            <p className="form-sub">Escríbenos para alianzas corporativas, voluntariado o dudas sobre donaciones.</p>
+          <div className="c-form-box">
+            <h3>Envíanos un mensaje</h3>
+            <p className="c-sub">Alianzas, voluntariado, donaciones o prensa.</p>
 
             {formSent && (
-              <div className="contact-alert-success animate-pulse-subtle">
+              <div className="c-success">
                 <IconCheck size={18} />
-                <span>¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.</span>
+                <span>¡Mensaje recibido! Te responderemos muy pronto.</span>
               </div>
             )}
 
             <form onSubmit={handleContactSubmit}>
               <div className="form-group">
-                <label className="form-label">Nombre y Apellidos *</label>
+                <label className="form-label">Nombre completo *</label>
                 <input
-                  type="text"
-                  required
-                  placeholder="Tu nombre completo"
-                  className="form-input"
+                  type="text" required placeholder="Tu nombre y apellidos" className="form-input"
                   value={contactForm.name}
                   onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                 />
               </div>
 
               <div className="form-group">
-                <label className="form-label">Correo electrónico de contacto *</label>
+                <label className="form-label">Correo electrónico *</label>
                 <input
-                  type="email"
-                  required
-                  placeholder="correo@ejemplo.com"
-                  className="form-input"
+                  type="email" required placeholder="correo@ejemplo.com" className="form-input"
                   value={contactForm.email}
                   onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
                 />
               </div>
 
               <div className="form-group">
-                <label className="form-label">Asunto de interés</label>
+                <label className="form-label">Asunto</label>
                 <select
-                  className="form-select"
-                  value={contactForm.subject}
+                  className="form-select" value={contactForm.subject}
                   onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
                 >
-                  <option value="informacion">Información general del proyecto</option>
+                  <option value="informacion">Información general</option>
                   <option value="donacion-grande">Donación institucional o corporativa</option>
-                  <option value="voluntariado">Pregunta sobre voluntariado</option>
-                  <option value="escuela">Quiero registrar una nueva escuela rural</option>
+                  <option value="voluntariado">Consulta sobre voluntariado</option>
+                  <option value="escuela">Registrar una escuela rural</option>
                   <option value="prensa">Prensa y difusión</option>
                 </select>
               </div>
 
               <div className="form-group">
-                <label className="form-label">Tu mensaje *</label>
+                <label className="form-label">Mensaje *</label>
                 <textarea
-                  rows="4"
-                  required
-                  placeholder="Escribe aquí tu consulta o propuesta..."
-                  className="form-textarea"
+                  rows="4" required placeholder="Escribe aquí tu consulta o propuesta..." className="form-textarea"
                   value={contactForm.message}
                   onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                ></textarea>
+                />
               </div>
 
               <button type="submit" className="btn btn-primary btn-lg w-full">
-                <span>Enviar mensaje</span>
+                Enviar mensaje →
               </button>
             </form>
           </div>
 
           {/* FAQ Accordion */}
-          <div className="faq-container">
+          <div className="faq-box">
             <h3>Preguntas Frecuentes</h3>
-            <p className="faq-sub">Conoce más detalles sobre nuestra labor fluvial y transparencia.</p>
+            <p className="c-sub">Todo sobre la logística fluvial, acopios y transparencia.</p>
 
-            <div className="faq-accordion">
-              {FAQS.map((faq) => (
-                <div
-                  key={faq.id}
-                  className={`faq-item card-base ${openFaq === faq.id ? 'open' : ''}`}
-                >
-                  <button
-                    type="button"
-                    className="faq-question-btn"
-                    onClick={() => toggleFaq(faq.id)}
-                  >
-                    <span>{faq.question}</span>
-                    <span className="faq-toggle-icon">
-                      {openFaq === faq.id ? '−' : '+'}
-                    </span>
-                  </button>
-                  {openFaq === faq.id && (
-                    <div className="faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
-                </div>
-              ))}
+            <div className="faq-list">
+              {FAQS.map(faq => {
+                const isOpen = openFaq === faq.id;
+                return (
+                  <div key={faq.id} className={`faq-row ${isOpen ? 'open' : ''}`}>
+                    <button
+                      type="button"
+                      className="faq-trigger"
+                      onClick={() => setOpenFaq(isOpen ? null : faq.id)}
+                    >
+                      <span>{faq.question}</span>
+                      <span className="faq-plus">{isOpen ? '−' : '+'}</span>
+                    </button>
+                    {isOpen && <p className="faq-answer">{faq.answer}</p>}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
       <style>{`
-        .contact-section {
-          background-color: #ffffff;
+        .contact-editorial { background-color: var(--c-white); }
+
+        .contact-strip {
+          display: grid; grid-template-columns: repeat(3, 1fr);
+          border: 1px solid var(--line-dark); border-radius: 22px;
+          overflow: hidden; background: var(--bg-ivory); margin-bottom: 3.5rem;
         }
-        .contact-info-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 1.8rem;
-          margin-bottom: 4rem;
+        @media (max-width: 860px) { .contact-strip { grid-template-columns: 1fr; } }
+
+        .c-cell {
+          display: flex; align-items: flex-start; gap: 1rem;
+          padding: 1.8rem; border-right: 1px solid var(--line-dark);
         }
+        .c-cell:last-child { border-right: none; }
         @media (max-width: 860px) {
-          .contact-info-grid {
-            grid-template-columns: 1fr;
-          }
+          .c-cell { border-right: none; border-bottom: 1px solid var(--line-dark); }
+          .c-cell:last-child { border-bottom: none; }
         }
-        .contact-card {
-          padding: 2.2rem 1.8rem;
-          text-align: center;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
+        .c-ico {
+          width: 44px; height: 44px; border-radius: 12px;
+          background: var(--bg-forest); color: var(--c-gold-bright);
+          display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .contact-icon-box {
-          width: 52px;
-          height: 52px;
-          border-radius: 50%;
-          background: var(--color-mint-light);
-          color: var(--color-primary);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          margin-bottom: 1.1rem;
+        .c-cell small { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--c-emerald); }
+        .c-cell strong { display: block; font-size: 1.04rem; color: var(--ink); margin: 0.15rem 0; }
+        .c-cell span { font-size: 0.8rem; color: var(--ink-muted); }
+
+        .contact-split {
+          display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
         }
-        .contact-card h4 {
-          font-size: 1.2rem;
-          margin-bottom: 0.4rem;
+        @media (max-width: 900px) { .contact-split { grid-template-columns: 1fr; } }
+
+        .c-form-box, .faq-box {
+          background: var(--bg-ivory); border: 1px solid var(--line-dark);
+          border-radius: 24px; padding: 2.2rem;
         }
-        .contact-card p {
-          font-size: 0.95rem;
-          color: var(--text-main);
-          margin-bottom: 0.25rem;
-        }
-        .contact-note {
-          font-size: 0.8rem;
-          color: var(--color-forest);
-          font-weight: 600;
-        }
-        .contact-faq-grid {
-          display: grid;
-          grid-template-columns: 1fr 1.1fr;
-          gap: 3.5rem;
-          align-items: flex-start;
-        }
-        @media (max-width: 992px) {
-          .contact-faq-grid {
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-          }
-        }
-        .contact-form-card {
-          padding: 2.6rem;
-        }
-        @media (max-width: 600px) {
-          .contact-form-card {
-            padding: 1.8rem 1.4rem;
-          }
-        }
-        .contact-form-card h3 {
-          font-size: 1.55rem;
-          margin-bottom: 0.35rem;
-        }
-        .form-sub {
-          font-size: 0.9rem;
-          margin-bottom: 1.6rem;
-        }
-        .contact-alert-success {
-          background-color: #d1fae5;
-          color: #065f46;
-          padding: 0.85rem 1.2rem;
-          border-radius: var(--radius-md);
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-          font-size: 0.88rem;
-          font-weight: 600;
+        .c-form-box h3, .faq-box h3 { font-size: 1.6rem; color: var(--ink); margin-bottom: 0.25rem; }
+        .c-sub { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.6rem; }
+
+        .c-success {
+          display: flex; align-items: center; gap: 0.65rem;
+          background: var(--c-mint-soft); color: var(--bg-forest);
+          padding: 0.85rem 1rem; border-radius: 12px; font-weight: 700; font-size: 0.88rem;
           margin-bottom: 1.2rem;
         }
-        .faq-container h3 {
-          font-size: 1.55rem;
-          margin-bottom: 0.35rem;
+
+        .faq-list { display: flex; flex-direction: column; }
+        .faq-row { border-bottom: 1px solid var(--line-dark); }
+        .faq-row:last-child { border-bottom: none; }
+        .faq-trigger {
+          width: 100%; text-align: left; background: transparent; border: none;
+          padding: 1.15rem 0; cursor: pointer;
+          display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+          font-weight: 700; font-size: 0.96rem; color: var(--ink);
         }
-        .faq-sub {
-          font-size: 0.9rem;
-          margin-bottom: 1.6rem;
+        .faq-plus {
+          width: 28px; height: 28px; border-radius: 50%;
+          background: var(--c-white); border: 1px solid var(--line-dark);
+          display: flex; align-items: center; justify-content: center;
+          flex-shrink: 0; font-weight: 700; color: var(--bg-forest);
         }
-        .faq-accordion {
-          display: flex;
-          flex-direction: column;
-          gap: 0.9rem;
-        }
-        .faq-item {
-          padding: 0;
-          overflow: hidden;
-        }
-        .faq-question-btn {
-          width: 100%;
-          padding: 1.3rem 1.5rem;
-          background: none;
-          border: none;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 1rem;
-          text-align: left;
-          font-size: 1rem;
-          font-weight: 700;
-          color: var(--color-primary-dark);
-          cursor: pointer;
-          transition: background-color 0.2s ease;
-        }
-        .faq-question-btn:hover {
-          background-color: #faf7f2;
-        }
-        .faq-toggle-icon {
-          font-size: 1.4rem;
-          font-weight: 600;
-          color: var(--color-forest);
-          flex-shrink: 0;
-        }
+        .faq-row.open .faq-plus { background: var(--bg-forest); color: #ffffff; border-color: var(--bg-forest); }
         .faq-answer {
-          padding: 0 1.5rem 1.4rem 1.5rem;
-          font-size: 0.92rem;
-          color: var(--text-muted);
-          line-height: 1.6;
-          border-top: 1px solid var(--border-light);
-          padding-top: 1rem;
-          animation: fadeIn 0.2s ease-out;
+          padding-bottom: 1.15rem; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;
         }
       `}</style>
     </section>

@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { COMMUNITIES } from '../data/mockData';
-import { IconMapPin, IconUsers, IconBoat, IconHeart, IconArrowRight } from './Icons';
+import { IconUsers, IconBoat, IconHeart, IconArrowRight } from './Icons';
 
 export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
   const [selectedCuenca, setSelectedCuenca] = useState('all');
 
   const cuencas = [
-    { id: 'all', label: 'Todas', emoji: '🌊' },
-    { id: 'Río Nanay', label: 'Río Nanay', emoji: '🛶' },
-    { id: 'Río Amazonas', label: 'Río Amazonas', emoji: '⛵' },
-    { id: 'Río Ucayali', label: 'Río Ucayali', emoji: '🚤' },
+    { id: 'all', label: 'Todas las cuencas' },
+    { id: 'Río Nanay', label: 'Río Nanay' },
+    { id: 'Río Amazonas', label: 'Río Amazonas' },
+    { id: 'Río Ucayali', label: 'Río Ucayali' },
   ];
 
   const filteredCommunities = selectedCuenca === 'all'
@@ -17,274 +17,221 @@ export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
     : COMMUNITIES.filter(c => c.cuenca.toLowerCase().includes(selectedCuenca.toLowerCase()));
 
   return (
-    <section id="comunidades" className="communities-section section-padding">
+    <section id="comunidades" className="communities-editorial section-padding">
       <div className="container">
-        <div className="section-header">
-          <span className="section-tag"><IconMapPin size={15} /> Nuestras Comunidades</span>
-          <h2 className="section-title">
-            Comunidades rurales que{' '}
-            <span className="gradient-text-forest">acompañamos</span>
-          </h2>
-          <p className="section-subtitle">
-            Conoce las escuelas, docentes y niños que forman parte de la familia de Raíces del Futuro.
-            Cada comunidad tiene necesidades únicas que tú puedes ayudar a cubrir.
+        <div className="editorial-header">
+          <div>
+            <span className="editorial-kicker">03 · Comunidades Aliadas</span>
+            <h2 className="editorial-title">
+              Escuelas rurales que <em>laten con fuerza</em>
+            </h2>
+          </div>
+          <p className="editorial-lead">
+            Cada caserío ribereño tiene su propia geografía, lengua y urgencias. Conoce sus escuelas y elige dónde sembrar tu apoyo hoy.
           </p>
         </div>
 
-        {/* Filter tabs */}
-        <div className="cuenca-tabs">
+        {/* Basin Filter Pills */}
+        <div className="basin-bar">
           {cuencas.map(c => (
             <button
               key={c.id}
               type="button"
-              className={`cuenca-tab ${selectedCuenca === c.id ? 'active' : ''}`}
+              className={`basin-pill ${selectedCuenca === c.id ? 'active' : ''}`}
               onClick={() => setSelectedCuenca(c.id)}
             >
-              <span>{c.emoji}</span>
+              <IconBoat size={14} />
               <span>{c.label}</span>
             </button>
           ))}
         </div>
 
-        {/* Grid */}
-        <div className="comm-grid">
+        {/* Editorial Poster Grid */}
+        <div className="poster-grid">
           {filteredCommunities.map(comm => (
-            <div key={comm.id} className="comm-card">
-              {/* Image */}
-              <div className="comm-img-wrap">
-                <img src={comm.image} alt={comm.name} className="comm-img" loading="lazy" />
-                <div className="comm-img-overlay" />
-                <span className={`comm-urgency ${comm.urgencyClass}`}>
-                  {comm.urgency === 'Crítica' ? '🔴' : comm.urgency === 'Alta' ? '🟡' : '🟢'} {comm.urgency}
-                </span>
-                <span className="comm-cuenca-pill">
-                  <IconBoat size={12} /> {comm.cuenca}
-                </span>
-                {/* Hover CTA overlay */}
-                <div className="comm-hover-overlay">
-                  <button
-                    type="button"
-                    className="btn btn-white btn-sm"
-                    onClick={() => onSelectCommunity(comm)}
-                  >
-                    Ver detalles <IconArrowRight size={14} />
-                  </button>
-                </div>
-              </div>
+            <article key={comm.id} className="poster-card">
+              {/* Photo Stage */}
+              <div className="poster-media" onClick={() => onSelectCommunity(comm)}>
+                <img src={comm.image} alt={comm.name} loading="lazy" />
+                <div className="poster-scrim" />
 
-              {/* Body */}
-              <div className="comm-body">
-                <div className="comm-header-row">
-                  <div>
-                    <h3 className="comm-name">{comm.name}</h3>
-                    <span className="comm-school">{comm.schoolName}</span>
-                  </div>
-                  <div className="comm-students-badge">
+                <div className="poster-top-tags">
+                  <span className="p-cuenca">{comm.cuenca}</span>
+                  <span className={`p-urgency ${comm.urgency === 'Muy Alta' || comm.urgency === 'Alta' ? 'urgent' : ''}`}>
+                    {comm.urgency}
+                  </span>
+                </div>
+
+                <div className="poster-media-caption">
+                  <span className="p-school">{comm.schoolName}</span>
+                  <h3 className="p-name">{comm.name}</h3>
+                  <div className="p-students">
                     <IconUsers size={14} />
                     <span>{comm.students}</span>
                   </div>
                 </div>
+              </div>
 
-                <p className="comm-desc">{comm.description}</p>
+              {/* Manifest Drawer */}
+              <div className="poster-manifest">
+                <p className="p-desc">{comm.description}</p>
 
-                {/* Needs */}
-                <div className="comm-needs">
-                  <span className="needs-title">🎯 Necesidades prioritarias</span>
-                  <div className="needs-list">
-                    {comm.mainNeeds.slice(0, 3).map((n, i) => (
-                      <span key={i} className="need-tag">{n}</span>
-                    ))}
-                  </div>
+                <div className="p-needs-row">
+                  {comm.mainNeeds.slice(0, 3).map((need, idx) => (
+                    <span key={idx} className="p-need-chip">{need}</span>
+                  ))}
                 </div>
 
-                {/* Access info */}
-                <div className="comm-access">
+                <div className="p-meta-line">
                   <IconBoat size={14} />
                   <span>{comm.distance}</span>
                 </div>
 
-                {/* Actions */}
-                <div className="comm-actions">
+                <div className="p-actions">
                   <button
                     type="button"
                     className="btn btn-outline btn-sm"
                     onClick={() => onSelectCommunity(comm)}
-                    style={{ flex: 1 }}
                   >
-                    Ver detalles
+                    <span>Ver lista</span>
+                    <IconArrowRight size={14} />
                   </button>
                   <button
                     type="button"
                     className="btn btn-primary btn-sm"
                     onClick={() => onDonateToCommunity(comm)}
-                    style={{ flex: 1 }}
                   >
                     <IconHeart size={14} fill={true} />
-                    Apoyar
+                    <span>Apoyar escuela</span>
                   </button>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
 
       <style>{`
-        .communities-section {
-          background: linear-gradient(180deg, #f4fdf8 0%, #ffffff 100%);
+        .communities-editorial {
+          background-color: var(--c-white);
         }
-        .communities-section .section-title { color: var(--c-forest); }
 
-        /* Filter tabs */
-        .cuenca-tabs {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.75rem;
-          flex-wrap: wrap;
-          margin-bottom: 3.5rem;
+        .basin-bar {
+          display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+          margin-bottom: 3rem;
         }
-        .cuenca-tab {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          padding: 0.65rem 1.4rem;
+        .basin-pill {
+          display: inline-flex; align-items: center; gap: 0.45rem;
+          padding: 0.65rem 1.3rem;
           border-radius: 999px;
-          background: #f4f8f5;
-          border: 1.5px solid rgba(0,0,0,0.08);
-          color: var(--c-text-muted);
-          font-size: 0.9rem;
-          font-weight: 700;
-          cursor: pointer;
-          transition: all 0.25s ease;
+          border: 1px solid var(--line-dark);
+          background: var(--bg-ivory);
+          color: var(--ink-muted);
+          font-size: 0.86rem; font-weight: 700;
+          cursor: pointer; transition: all 0.25s var(--ease);
         }
-        .cuenca-tab:hover {
-          background: #e6faf0;
-          border-color: rgba(34,160,90,0.3);
-          color: var(--c-forest);
-        }
-        .cuenca-tab.active {
-          background: var(--c-forest);
-          border-color: var(--c-forest);
-          color: #ffffff;
-          box-shadow: 0 6px 20px rgba(13,43,26,0.25);
+        .basin-pill:hover { border-color: var(--ink); color: var(--ink); }
+        .basin-pill.active {
+          background: var(--bg-forest); border-color: var(--bg-forest); color: #ffffff;
         }
 
-        /* Grid */
-        .comm-grid {
+        .poster-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           gap: 2rem;
         }
-        @media (max-width: 1024px) { .comm-grid { grid-template-columns: repeat(2,1fr); } }
-        @media (max-width: 680px)  { .comm-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 1080px) { .poster-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 680px)  { .poster-grid { grid-template-columns: 1fr; } }
 
-        /* Card */
-        .comm-card {
-          border-radius: 20px;
+        .poster-card {
+          display: flex; flex-direction: column;
+          border-radius: 24px;
           overflow: hidden;
-          border: 1.5px solid rgba(0,0,0,0.07);
-          background: #ffffff;
-          box-shadow: 0 8px 28px rgba(5,15,9,0.07);
-          transition: all 0.4s var(--ease);
-          display: flex;
-          flex-direction: column;
+          background: var(--bg-ivory);
+          border: 1px solid var(--line-dark);
+          transition: all 0.45s var(--ease);
         }
-        .comm-card:hover {
-          transform: translateY(-10px);
-          box-shadow: 0 30px 60px rgba(5,15,9,0.15);
-          border-color: rgba(34,160,90,0.3);
+        .poster-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-editorial);
+          border-color: rgba(35, 155, 86, 0.35);
         }
 
-        /* Image */
-        .comm-img-wrap {
+        .poster-media {
           position: relative;
-          height: 240px;
+          height: 310px;
           overflow: hidden;
+          cursor: pointer;
         }
-        .comm-img {
-          width: 100%; height: 100%;
-          object-fit: cover;
-          display: block;
-          transition: transform 0.6s ease;
+        .poster-media img {
+          width: 100%; height: 100%; object-fit: cover;
+          transition: transform 0.8s var(--ease);
         }
-        .comm-card:hover .comm-img { transform: scale(1.08); }
-        .comm-img-overlay {
+        .poster-card:hover .poster-media img { transform: scale(1.07); }
+
+        .poster-scrim {
           position: absolute; inset: 0;
-          background: linear-gradient(180deg, transparent 50%, rgba(5,15,9,0.5) 100%);
+          background: linear-gradient(180deg, rgba(7,24,15,0.28) 0%, rgba(7,24,15,0.12) 38%, rgba(7,24,15,0.94) 100%);
         }
-        .comm-urgency {
-          position: absolute; top: 14px; right: 14px;
-          font-size: 0.75rem; font-weight: 800;
-          padding: 0.3rem 0.8rem;
-          border-radius: 999px;
-          background: rgba(255,255,255,0.95);
-          color: var(--c-text);
-          box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+        .poster-top-tags {
+          position: absolute; top: 1rem; left: 1rem; right: 1rem;
+          display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
         }
-        .comm-cuenca-pill {
-          position: absolute; bottom: 14px; left: 14px;
-          display: inline-flex; align-items: center; gap: 0.4rem;
-          background: rgba(13,43,26,0.85);
+        .p-cuenca {
+          background: rgba(7, 24, 15, 0.78);
           backdrop-filter: blur(8px);
-          color: #a8f0c6;
-          font-size: 0.75rem; font-weight: 700;
-          padding: 0.3rem 0.8rem;
-          border-radius: 999px;
+          color: var(--c-mint);
+          font-size: 0.72rem; font-weight: 700;
+          padding: 0.3rem 0.75rem; border-radius: 999px;
+          border: 1px solid rgba(183, 240, 207, 0.25);
+        }
+        .p-urgency {
+          background: var(--c-gold-bright); color: var(--bg-jungle);
+          font-size: 0.72rem; font-weight: 800;
+          padding: 0.3rem 0.75rem; border-radius: 999px;
+        }
+        .p-urgency.urgent {
+          background: var(--c-terracotta); color: #ffffff;
         }
 
-        /* Hover overlay */
-        .comm-hover-overlay {
-          position: absolute; inset: 0;
-          background: rgba(13,43,26,0.6);
-          backdrop-filter: blur(4px);
-          display: flex; align-items: center; justify-content: center;
-          opacity: 0;
-          transition: opacity 0.3s ease;
+        .poster-media-caption {
+          position: absolute; bottom: 1.25rem; left: 1.25rem; right: 1.25rem;
+          color: #ffffff;
         }
-        .comm-card:hover .comm-hover-overlay { opacity: 1; }
-
-        /* Body */
-        .comm-body { padding: 1.6rem; display: flex; flex-direction: column; flex-grow: 1; gap: 1rem; }
-
-        .comm-header-row {
-          display: flex;
-          align-items: flex-start;
-          justify-content: space-between;
-          gap: 0.75rem;
+        .p-school {
+          display: block; font-size: 0.74rem; font-weight: 700;
+          color: var(--c-gold-bright); letter-spacing: 0.04em; margin-bottom: 0.25rem;
         }
-        .comm-name { font-size: 1.2rem; color: var(--c-forest); line-height: 1.25; margin-bottom: 0.2rem; }
-        .comm-school { font-size: 0.8rem; color: var(--c-emerald); font-weight: 700; }
-        .comm-students-badge {
-          display: inline-flex; align-items: center; gap: 0.3rem;
-          background: #e6faf0; color: var(--c-forest);
-          font-size: 0.78rem; font-weight: 800;
-          padding: 0.3rem 0.7rem; border-radius: 999px;
-          flex-shrink: 0;
-          border: 1px solid #c8f5df;
+        .p-name {
+          font-size: 1.45rem; color: #ffffff; line-height: 1.15; margin-bottom: 0.45rem;
+        }
+        .p-students {
+          display: inline-flex; align-items: center; gap: 0.4rem;
+          font-size: 0.78rem; color: rgba(255, 255, 255, 0.85); font-weight: 600;
         }
 
-        .comm-desc { font-size: 0.88rem; color: var(--c-text-muted); line-height: 1.55; }
-
-        .comm-needs { display: flex; flex-direction: column; gap: 0.5rem; }
-        .needs-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--c-forest); }
-        .needs-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-        .need-tag {
-          font-size: 0.75rem; font-weight: 600;
-          background: #e6faf0; color: var(--c-forest);
-          padding: 0.2rem 0.65rem; border-radius: 6px;
-          border: 1px solid #c8f5df;
+        .poster-manifest {
+          padding: 1.4rem 1.5rem 1.5rem;
+          display: flex; flex-direction: column; flex-grow: 1; gap: 1rem;
         }
-
-        .comm-access {
-          display: flex; align-items: center; gap: 0.4rem;
-          font-size: 0.8rem; color: var(--c-text-muted); font-weight: 600;
-          background: #f8faf9; padding: 0.5rem 0.8rem; border-radius: 8px;
+        .p-desc {
+          font-size: 0.88rem; color: var(--ink-muted); line-height: 1.55;
         }
-
-        .comm-actions {
-          display: flex; gap: 0.6rem;
+        .p-needs-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .p-need-chip {
+          font-size: 0.74rem; font-weight: 700;
+          background: var(--c-mint-soft); color: var(--bg-forest);
+          padding: 0.25rem 0.6rem; border-radius: 6px;
+        }
+        .p-meta-line {
+          display: flex; align-items: center; gap: 0.45rem;
+          font-size: 0.78rem; color: var(--ink-soft); font-weight: 600;
+          padding-top: 0.65rem; border-top: 1px solid var(--line-dark);
           margin-top: auto;
+        }
+        .p-actions {
+          display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
         }
       `}</style>
     </section>

@@ -8,50 +8,47 @@ export const NeedsCatalog = ({ onDonateItem }) => {
 
   const filteredResources = RESOURCE_NEEDS.filter(resource => {
     const matchesCategory = selectedCategory === 'all' || resource.category === selectedCategory;
-    const matchesCommunity = filterCommunity === 'all' || 
+    const matchesCommunity = filterCommunity === 'all' ||
       resource.associatedCommunities.some(c => c.toLowerCase().includes(filterCommunity.toLowerCase())) ||
-      resource.associatedCommunities.includes("Todas las 18 comunidades");
+      resource.associatedCommunities.includes('Todas las 18 comunidades');
     return matchesCategory && matchesCommunity;
   });
 
   const getIcon = (iconName) => {
     switch (iconName) {
-      case 'pencil': return <IconPencil size={24} />;
-      case 'backpack': return <IconBackpack size={24} />;
-      case 'book': return <IconBook size={24} />;
-      case 'sun': return <IconSun size={24} />;
-      case 'graduation': return <IconGraduation size={24} />;
-      case 'boat': return <IconBoat size={24} />;
-      default: return <IconGift size={24} />;
+      case 'pencil': return <IconPencil size={22} />;
+      case 'backpack': return <IconBackpack size={22} />;
+      case 'book': return <IconBook size={22} />;
+      case 'sun': return <IconSun size={22} />;
+      case 'graduation': return <IconGraduation size={22} />;
+      case 'boat': return <IconBoat size={22} />;
+      default: return <IconGift size={22} />;
     }
   };
 
   return (
-    <section id="necesidades" className="needs-section section-padding">
+    <section id="necesidades" className="needs-editorial section-padding">
       <div className="container">
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">
-            <IconGift size={16} />
-            <span>Necesitamos tu Ayuda</span>
-          </span>
-          <h2 className="section-title">
-            Lista de útiles, materiales y recursos indispensables
-          </h2>
-          <p className="section-subtitle">
-            Cada cuaderno, mochila impermeable o libro abre un universo de posibilidades.
-            Revisa las metas de recolección y elige el recurso que deseas apadrinar.
+        <div className="editorial-header">
+          <div>
+            <span className="editorial-kicker">04 · Lista de Necesidades</span>
+            <h2 className="editorial-title">
+              Cada útil abre un <em>universo entero</em>
+            </h2>
+          </div>
+          <p className="editorial-lead">
+            Revisa en tiempo real el progreso de recolección por comunidad y apadrina cuadernos, mochilas impermeables, libros o combustible fluvial.
           </p>
         </div>
 
-        {/* Dual Filters: Categories & Community Dropdown */}
-        <div className="filters-wrapper">
-          <div className="category-tabs">
-            {NEED_CATEGORIES.map((cat) => (
+        {/* Control Bar */}
+        <div className="manifest-controls">
+          <div className="cat-pills">
+            {NEED_CATEGORIES.map(cat => (
               <button
                 key={cat.id}
                 type="button"
-                className={`cat-btn ${selectedCategory === cat.id ? 'active' : ''}`}
+                className={`cat-pill ${selectedCategory === cat.id ? 'active' : ''}`}
                 onClick={() => setSelectedCategory(cat.id)}
               >
                 {cat.label}
@@ -59,323 +56,214 @@ export const NeedsCatalog = ({ onDonateItem }) => {
             ))}
           </div>
 
-          <div className="community-dropdown-box">
-            <label htmlFor="filter-comm" className="dropdown-label">
-              Filtrar por comunidad:
-            </label>
+          <div className="comm-select-wrap">
+            <label htmlFor="filter-comm">Comunidad:</label>
             <select
               id="filter-comm"
-              className="form-select comm-select"
+              className="form-select compact-select"
               value={filterCommunity}
               onChange={(e) => setFilterCommunity(e.target.value)}
             >
-              <option value="all">Todas las comunidades</option>
-              {COMMUNITIES.map((c) => (
+              <option value="all">Todas (18 escuelas)</option>
+              {COMMUNITIES.map(c => (
                 <option key={c.id} value={c.name}>{c.name}</option>
               ))}
             </select>
           </div>
         </div>
 
-        {/* Resource Cards Grid */}
-        <div className="resources-grid">
-          {filteredResources.map((res) => {
-            const percentage = Math.min(100, Math.round((res.collected / res.goal) * 100));
+        {/* Supply Manifest Cards */}
+        <div className="supply-grid">
+          {filteredResources.map(res => {
+            const pct = Math.min(100, Math.round((res.collected / res.goal) * 100));
+            const isCritical = res.urgency === 'Crítica';
 
             return (
-              <div key={res.id} className="resource-card card-base">
-                <div className="res-header">
-                  <div className="res-icon-wrap">
-                    {getIcon(res.icon)}
-                  </div>
-                  <div className="res-badge-wrap">
-                    <span className="badge badge-warm">{res.costEstimate}</span>
-                    <span className={`badge ${res.urgency === 'Crítica' ? 'badge-urgent' : 'badge-green'}`}>
+              <div key={res.id} className="supply-card">
+                <div className="supply-top">
+                  <div className="supply-icon">{getIcon(res.icon)}</div>
+                  <div className="supply-badges">
+                    <span className="cost-tag">{res.costEstimate}</span>
+                    <span className={`urg-tag ${isCritical ? 'critical' : ''}`}>
+                      {isCritical && <span className="crit-dot" />}
                       {res.urgency}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="res-title">{res.title}</h3>
-                <p className="res-description">{res.description}</p>
+                <h3 className="supply-title">{res.title}</h3>
+                <p className="supply-desc">{res.description}</p>
 
-                {/* Progress bar */}
-                <div className="res-progress-block">
-                  <div className="progress-labels">
-                    <span className="progress-collected">
-                      <strong>{res.collected.toLocaleString()}</strong> de {res.goal.toLocaleString()} {res.unit}
-                    </span>
-                    <span className="progress-pct">{percentage}%</span>
+                <div className="supply-meter">
+                  <div className="meter-head">
+                    <span><strong>{res.collected.toLocaleString()}</strong> / {res.goal.toLocaleString()} {res.unit}</span>
+                    <span className="meter-pct">{pct}%</span>
                   </div>
-                  <div className="progress-track">
-                    <div
-                      className="progress-fill"
-                      style={{ width: `${percentage}%` }}
-                    ></div>
+                  <div className="meter-track">
+                    <div className="meter-bar" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
 
-                {/* Communities destination list */}
-                <div className="res-destination">
-                  <span className="dest-title">Destinado a:</span>
-                  <div className="dest-chips">
-                    {res.associatedCommunities.map((cName, i) => (
-                      <span key={i} className="dest-chip">{cName}</span>
+                <div className="supply-dest">
+                  <small>Destino fluvial:</small>
+                  <div className="dest-row">
+                    {res.associatedCommunities.map((c, idx) => (
+                      <span key={idx} className="dest-pill">{c}</span>
                     ))}
                   </div>
                 </div>
 
-                {/* Donate CTA button */}
                 <button
                   type="button"
-                  className="btn btn-accent btn-sm res-cta"
+                  className="btn btn-accent btn-sm w-full supply-cta"
                   onClick={() => onDonateItem(res)}
                 >
-                  <IconHeart size={16} fill={true} />
-                  <span>Donar este recurso</span>
+                  <IconHeart size={15} fill={true} />
+                  <span>Apadrinar este recurso</span>
                 </button>
               </div>
             );
           })}
         </div>
 
-        {/* Quick Summary Note */}
-        <div className="materials-note-card">
-          <div className="note-icon">
-            <IconHeart size={28} />
-          </div>
-          <div className="note-text">
-            <h4>¿Tienes materiales educativos físicos para donar?</h4>
+        {/* Bottom Physical Dropoff Banner */}
+        <div className="acopio-banner">
+          <div className="acopio-ico"><IconGift size={26} /></div>
+          <div className="acopio-copy">
+            <h4>¿Tienes útiles nuevos o libros infantiles listos para donar?</h4>
             <p>
-              Recibimos útiles escolares nuevos y libros de cuentos/literatura infantil en buen estado en nuestros centros de acopio en Iquitos y Lima. ¡Nosotros nos encargamos del empaquetado impermeable y el traslado por río!
+              Recibimos donaciones físicas en nuestros centros de acopio en <strong>Iquitos</strong> y <strong>Lima</strong>. Nosotros impermeabilizamos cada paquete y lo embarcaremos contigo o nuestras brigadas.
             </p>
           </div>
         </div>
       </div>
 
       <style>{`
-        .needs-section {
-          background: #ffffff;
+        .needs-editorial {
+          background-color: var(--bg-cream);
         }
-        .needs-section .section-title { color: var(--c-forest); }
-        .filters-wrapper {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1.5rem;
-          flex-wrap: wrap;
-          margin-bottom: 3.5rem;
-          background: #ffffff;
-          padding: 1.25rem 1.75rem;
-          border-radius: var(--radius-xl);
-          border: 1px solid var(--border-light);
-          box-shadow: var(--shadow-sm);
+
+        .manifest-controls {
+          display: flex; align-items: center; justify-content: space-between;
+          gap: 1.25rem; flex-wrap: wrap;
+          padding: 1.15rem 1.5rem;
+          background: var(--bg-ivory);
+          border: 1px solid var(--line-dark);
+          border-radius: 20px;
+          margin-bottom: 3rem;
         }
-        .category-tabs {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          flex-wrap: wrap;
+        .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .cat-pill {
+          padding: 0.48rem 1rem; border-radius: 999px;
+          border: 1px solid var(--line-dark); background: var(--c-white);
+          font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);
+          cursor: pointer; transition: all 0.2s ease;
         }
-        .cat-btn {
-          background: #faf7f2;
-          border: 1px solid var(--border-light);
-          padding: 0.45rem 1rem;
-          border-radius: var(--radius-full);
-          font-size: 0.86rem;
-          font-weight: 600;
-          color: var(--text-muted);
-          cursor: pointer;
-          transition: all var(--transition-fast);
+        .cat-pill:hover { border-color: var(--ink); color: var(--ink); }
+        .cat-pill.active { background: var(--bg-forest); border-color: var(--bg-forest); color: #ffffff; }
+
+        .comm-select-wrap { display: flex; align-items: center; gap: 0.65rem; }
+        .comm-select-wrap label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+        .compact-select { padding: 0.5rem 0.9rem; min-width: 210px; font-size: 0.85rem; }
+
+        .supply-grid {
+          display: grid; grid-template-columns: repeat(3, 1fr);
+          gap: 1.75rem; margin-bottom: 3.5rem;
         }
-        .cat-btn:hover {
-          background: #f0e9df;
-          color: var(--color-primary-dark);
+        @media (max-width: 1024px) { .supply-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px)  { .supply-grid { grid-template-columns: 1fr; } }
+
+        .supply-card {
+          background: var(--c-white);
+          border: 1px solid var(--line-dark);
+          border-radius: 22px;
+          padding: 1.8rem;
+          display: flex; flex-direction: column;
+          transition: all 0.35s var(--ease);
         }
-        .cat-btn.active {
-          background: var(--color-forest);
-          color: #ffffff;
-          border-color: var(--color-forest);
+        .supply-card:hover {
+          transform: translateY(-6px);
+          box-shadow: var(--shadow-editorial);
+          border-color: rgba(35, 155, 86, 0.35);
         }
-        .community-dropdown-box {
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-        }
-        .dropdown-label {
-          font-size: 0.86rem;
-          font-weight: 700;
-          color: var(--color-primary-dark);
-          white-space: nowrap;
-        }
-        .comm-select {
-          padding: 0.45rem 1rem;
-          font-size: 0.86rem;
-          min-width: 200px;
-        }
-        .resources-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 2rem;
-          margin-bottom: 3.5rem;
-        }
-        @media (max-width: 1024px) {
-          .resources-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (max-width: 640px) {
-          .resources-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-        .resource-card {
-          padding: 2rem 1.8rem;
-          display: flex;
-          flex-direction: column;
-        }
-        .res-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          margin-bottom: 1.25rem;
-        }
-        .resource-card {
-          transition: all 0.4s var(--ease) !important;
-        }
-        .resource-card:hover {
-          border-color: rgba(34,160,90,0.4) !important;
-          box-shadow: 0 30px 60px rgba(5,15,9,0.14) !important;
-        }
-        .res-icon-wrap {
-          width: 54px;
-          height: 54px;
-          border-radius: 14px;
-          background: linear-gradient(135deg, #e6faf0, #c8f5df);
-          color: var(--c-forest);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 4px 16px rgba(34,160,90,0.2);
-        }
-        .res-badge-wrap {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 0.35rem;
-        }
-        .res-title {
-          font-size: 1.25rem;
-          margin-bottom: 0.6rem;
-          color: var(--color-primary-dark);
-          line-height: 1.3;
-        }
-        .res-description {
-          font-size: 0.9rem;
-          color: var(--text-muted);
-          line-height: 1.55;
-          margin-bottom: 1.3rem;
-          flex-grow: 1;
-        }
-        .res-progress-block {
-          background-color: #faf7f2;
-          padding: 0.9rem 1.1rem;
-          border-radius: var(--radius-md);
+
+        .supply-top {
+          display: flex; justify-content: space-between; align-items: flex-start;
           margin-bottom: 1.2rem;
         }
-        .progress-labels {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          font-size: 0.82rem;
-          margin-bottom: 0.45rem;
+        .supply-icon {
+          width: 48px; height: 48px; border-radius: 14px;
+          background: var(--bg-forest); color: var(--c-mint);
+          display: flex; align-items: center; justify-content: center;
         }
-        .progress-collected {
-          color: var(--text-main);
+        .supply-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+        .cost-tag {
+          font-size: 0.74rem; font-weight: 800;
+          background: var(--bg-cream); color: var(--ink);
+          padding: 0.25rem 0.7rem; border-radius: 999px;
+          border: 1px solid var(--line-dark);
         }
-        .progress-pct {
-          font-weight: 800;
-          color: var(--color-forest);
+        .urg-tag {
+          display: inline-flex; align-items: center; gap: 0.35rem;
+          font-size: 0.72rem; font-weight: 800;
+          background: var(--c-mint-soft); color: var(--bg-forest);
+          padding: 0.22rem 0.65rem; border-radius: 999px;
         }
-        .progress-track {
-          height: 10px;
-          background: rgba(0,0,0,0.08);
-          border-radius: var(--r-full);
-          overflow: hidden;
+        .urg-tag.critical { background: #fde8e4; color: #b42318; }
+        .crit-dot {
+          width: 7px; height: 7px; border-radius: 50%;
+          background: var(--c-terracotta);
+          animation: pulseRing 1.8s infinite;
         }
-        .progress-fill {
-          height: 100%;
-          background: linear-gradient(90deg, #22a05a 0%, #4ecb84 100%);
-          border-radius: var(--r-full);
-          transition: width 0.9s ease;
-          box-shadow: 0 2px 8px rgba(34,160,90,0.4);
+
+        .supply-title { font-size: 1.25rem; color: var(--ink); margin-bottom: 0.55rem; line-height: 1.25; }
+        .supply-desc { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.55; margin-bottom: 1.25rem; flex-grow: 1; }
+
+        .supply-meter {
+          background: var(--bg-ivory); padding: 0.9rem 1rem;
+          border-radius: 14px; border: 1px solid var(--line-dark);
+          margin-bottom: 1.15rem;
         }
-        .res-destination {
-          margin-bottom: 1.4rem;
+        .meter-head {
+          display: flex; justify-content: space-between; align-items: center;
+          font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 0.45rem;
         }
-        .dest-title {
-          display: block;
-          font-size: 0.76rem;
-          font-weight: 700;
-          color: var(--color-primary-dark);
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
+        .meter-head strong { color: var(--ink); }
+        .meter-pct { font-weight: 800; color: var(--c-emerald); }
+        .meter-track { height: 8px; background: var(--bg-sand); border-radius: 999px; overflow: hidden; }
+        .meter-bar {
+          height: 100%; border-radius: 999px;
+          background: linear-gradient(90deg, var(--c-emerald), var(--c-gold));
+        }
+
+        .supply-dest { margin-bottom: 1.35rem; }
+        .supply-dest small {
+          display: block; font-size: 0.7rem; font-weight: 800;
+          text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft);
           margin-bottom: 0.4rem;
         }
-        .dest-chips {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.35rem;
+        .dest-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .dest-pill {
+          font-size: 0.74rem; font-weight: 600;
+          background: var(--bg-cream); color: var(--ink);
+          padding: 0.2rem 0.55rem; border-radius: 6px;
         }
-        .dest-chip {
-          font-size: 0.78rem;
-          background-color: #eef5f0;
-          color: var(--color-primary);
-          padding: 0.2rem 0.55rem;
-          border-radius: 6px;
+        .supply-cta { margin-top: auto; }
+
+        .acopio-banner {
+          display: flex; align-items: center; gap: 1.75rem;
+          background: var(--bg-forest); color: #ffffff;
+          border-radius: 24px; padding: 2.2rem 2.6rem;
         }
-        .res-cta {
-          width: 100%;
-          margin-top: auto;
+        @media (max-width: 720px) { .acopio-banner { flex-direction: column; text-align: center; padding: 1.8rem; } }
+        .acopio-ico {
+          width: 60px; height: 60px; border-radius: 50%;
+          background: var(--c-gold-bright); color: var(--bg-jungle);
+          display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .materials-note-card {
-          background: linear-gradient(135deg, #0d2b1a 0%, #174730 60%, #22a05a 100%);
-          color: #ffffff;
-          border-radius: var(--radius-xl);
-          padding: 2.2rem 2.8rem;
-          display: flex;
-          align-items: center;
-          gap: 2rem;
-          box-shadow: var(--shadow-md);
-        }
-        @media (max-width: 768px) {
-          .materials-note-card {
-            flex-direction: column;
-            text-align: center;
-            padding: 2rem 1.5rem;
-          }
-        }
-        .note-icon {
-          width: 64px;
-          height: 64px;
-          border-radius: 50%;
-          background-color: rgba(255, 255, 255, 0.18);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          color: #d8f3dc;
-        }
-        .note-text h4 {
-          color: #ffffff;
-          font-size: 1.35rem;
-          margin-bottom: 0.4rem;
-        }
-        .note-text p {
-          color: #e2f4e8;
-          font-size: 0.98rem;
-          line-height: 1.6;
-        }
+        .acopio-copy h4 { color: #ffffff; font-size: 1.35rem; margin-bottom: 0.35rem; }
+        .acopio-copy p { color: rgba(255, 255, 255, 0.8); font-size: 0.96rem; line-height: 1.6; }
+        .acopio-copy strong { color: var(--c-gold-bright); }
       `}</style>
     </section>
   );

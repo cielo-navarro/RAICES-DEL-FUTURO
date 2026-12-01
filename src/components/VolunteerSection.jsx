@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconUsers, IconHeart, IconCheck, IconSparkles, IconSprout, IconShield } from './Icons';
+import { IconHeart, IconCheck, IconSparkles, IconSprout, IconShield } from './Icons';
 
 export const VolunteerSection = ({ onVolunteerSuccess }) => {
   const [formData, setFormData] = useState({
@@ -24,7 +24,7 @@ export const VolunteerSection = ({ onVolunteerSuccess }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.email.trim() || !formData.whatsapp.trim()) {
-      setErrorMessage('Por favor completa los campos requeridos: Nombre, Correo y WhatsApp.');
+      setErrorMessage('Por favor completa Nombre, Correo y WhatsApp.');
       return;
     }
 
@@ -42,7 +42,7 @@ export const VolunteerSection = ({ onVolunteerSuccess }) => {
         availability: 'fines-de-semana',
         motivation: ''
       });
-    }, 600);
+    }, 550);
   };
 
   const getAreaLabel = (area) => {
@@ -57,516 +57,299 @@ export const VolunteerSection = ({ onVolunteerSuccess }) => {
   };
 
   return (
-    <section id="voluntariado" className="volunteer-section section-padding">
+    <section id="voluntariado" className="volunteer-editorial section-padding">
       <div className="container">
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">
-            <IconUsers size={16} />
-            <span>Voluntariado Amazónico</span>
-          </span>
-          <h2 className="section-title">
-            Únete a la tripulación que transforma vidas por el río
-          </h2>
-          <p className="section-subtitle">
-            No necesitas experiencia previa en selva, solo pasión y ganas de sembrar futuro. Participa en expediciones en Loreto o colabora de manera 100% remota.
+        <div className="editorial-header on-dark">
+          <div>
+            <span className="editorial-kicker">05 · Voluntariado Amazónico</span>
+            <h2 className="editorial-title">
+              Únete a la tripulación <em>por el río</em>
+            </h2>
+          </div>
+          <p className="editorial-lead">
+            No necesitas experiencia previa en selva, solo vocación de servicio. Participa en expediciones fluviales en Loreto o colabora 100% en remoto.
           </p>
         </div>
 
-        <div className="volunteer-interactive-grid">
-          {/* Left Column: Live Interactive Volunteer ID Card */}
-          <div className="vol-preview-col">
-            <div className="badge-preview-title">
-              <span className="badge badge-warm">
-                <IconSparkles size={14} />
-                <span>Vista Previa en Vivo de tu Carné</span>
-              </span>
-              <h3>Tu Credencial de Voluntario</h3>
-              <p>Se actualiza en tiempo real mientras completas tu postulación:</p>
+        <div className="vol-split">
+          {/* LEFT: Metallic/Embossed Live Passport Card */}
+          <div className="vol-passport-col">
+            <div className="passport-heading">
+              <span className="pass-tag"><IconSparkles size={13} /> Vista en tiempo real</span>
+              <h3>Tu Pasaporte Fluvial</h3>
+              <p>Observa cómo cobra vida tu credencial oficial conforme llenas tus datos:</p>
             </div>
 
-            {/* The Live Card */}
-            <div className="live-id-card card-base">
-              <div className="id-card-top-pattern"></div>
-              <div className="id-card-header">
-                <div className="id-brand">
-                  <div className="id-logo-box">
-                    <IconSprout size={20} />
-                  </div>
+            <div className="passport-card">
+              <div className="passport-foil-strip" />
+              <div className="passport-head">
+                <div className="pass-brand">
+                  <div className="pass-seal"><IconSprout size={18} /></div>
                   <div>
                     <strong>RAÍCES DEL FUTURO</strong>
-                    <span>Loreto • Voluntariado Fluvial</span>
+                    <span>Tripulación Loreto · Perú</span>
                   </div>
                 </div>
-                <div className="id-chip">
-                  <IconShield size={16} />
-                  <span>PERÚ 2026</span>
-                </div>
+                <span className="pass-year"><IconShield size={13} /> 2026</span>
               </div>
 
-              <div className="id-card-body">
-                <div className="id-user-avatar">
-                  <div className="avatar-placeholder">
-                    {formData.fullName ? formData.fullName.charAt(0).toUpperCase() : 'V'}
-                  </div>
+              <div className="passport-body">
+                <div className="pass-avatar">
+                  {formData.fullName ? formData.fullName.charAt(0).toUpperCase() : 'V'}
                 </div>
-
-                <div className="id-user-info">
-                  <span className="id-label">Nombre del Voluntario/a:</span>
-                  <h4 className="id-name">
-                    {formData.fullName || 'Tu Nombre y Apellido'}
-                  </h4>
-
-                  <div className="id-tags-grid">
-                    <div className="id-tag-item">
-                      <span className="tag-k">Sede / Ciudad:</span>
-                      <strong className="tag-v">{formData.city}</strong>
+                <div className="pass-details">
+                  <small>Voluntario / Voluntaria</small>
+                  <h4>{formData.fullName || 'Tu Nombre y Apellido'}</h4>
+                  <div className="pass-grid">
+                    <div>
+                      <small>Sede</small>
+                      <strong>{formData.city}</strong>
                     </div>
-                    <div className="id-tag-item">
-                      <span className="tag-k">Modalidad:</span>
-                      <strong className="tag-v">{formData.modality.toUpperCase()}</strong>
+                    <div>
+                      <small>Modalidad</small>
+                      <strong>{formData.modality.toUpperCase()}</strong>
                     </div>
-                  </div>
-
-                  <div className="id-tag-item full">
-                    <span className="tag-k">Misión Asignada:</span>
-                    <strong className="tag-v text-forest">{getAreaLabel(formData.area)}</strong>
                   </div>
                 </div>
               </div>
 
-              <div className="id-card-footer">
-                <span className="id-slogan">«Sembrando oportunidades, construyendo futuros»</span>
-                <span className="id-code">ID-RDF-{Math.abs((formData.fullName.length * 97) % 9000 + 1000)}</span>
+              <div className="passport-mission">
+                <small>Misión asignada</small>
+                <strong>{getAreaLabel(formData.area)}</strong>
+              </div>
+
+              <div className="passport-foot">
+                <span>«Sembrando oportunidades»</span>
+                <code>RDF-{Math.abs((formData.fullName.length * 97) % 9000 + 1000)}</code>
               </div>
             </div>
 
-            {/* Benefits pills */}
-            <div className="vol-perks-list">
-              <div className="perk-item">
-                <IconCheck size={16} className="perk-ico" />
-                <span>Constancia oficial acreditando horas de labor comunitaria</span>
-              </div>
-              <div className="perk-item">
-                <IconCheck size={16} className="perk-ico" />
-                <span>Inducción previa y talleres de seguridad fluvial en Iquitos</span>
-              </div>
-              <div className="perk-item">
-                <IconCheck size={16} className="perk-ico" />
-                <span>Convivencia enriquecedora con sabios y familias Kukama</span>
-              </div>
+            <div className="vol-perks">
+              <div className="v-perk"><IconCheck size={15} /> Constancia oficial de horas comunitarias</div>
+              <div className="v-perk"><IconCheck size={15} /> Inducción de seguridad fluvial en Iquitos</div>
+              <div className="v-perk"><IconCheck size={15} /> Convivencia directa con comunidades Kukama</div>
             </div>
           </div>
 
-          {/* Right Column: Registration Form */}
-          <div className="vol-form-col">
-            <div className="volunteer-form-card card-base glass-card">
-              <div className="form-card-header">
-                <h3>Formulario de Inscripción</h3>
-                <p>Completa tus datos para coordinar tu incorporación al equipo.</p>
+          {/* RIGHT: Clean High-Contrast Ivory Form */}
+          <div className="vol-form-box">
+            <h3>Postulación de Voluntariado</h3>
+            <p className="vol-form-sub">Genera tu credencial al instante y coordina tu próxima campaña.</p>
+
+            {errorMessage && <div className="vol-err">{errorMessage}</div>}
+
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label className="form-label" htmlFor="fullName">Nombre y Apellidos *</label>
+                <input
+                  type="text" id="fullName" name="fullName" required
+                  placeholder="Ej. Cielo Navarro" className="form-input"
+                  value={formData.fullName} onChange={handleChange}
+                />
               </div>
 
-              {errorMessage && (
-                <div className="form-alert-error">
-                  {errorMessage}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="volunteer-form">
+              <div className="form-2col">
                 <div className="form-group">
-                  <label className="form-label" htmlFor="fullName">
-                    Nombre y Apellidos completos *
-                  </label>
+                  <label className="form-label" htmlFor="email">Correo electrónico *</label>
                   <input
-                    type="text"
-                    id="fullName"
-                    name="fullName"
-                    required
-                    placeholder="Ej. Cielo Navarro"
-                    className="form-input"
-                    value={formData.fullName}
-                    onChange={handleChange}
+                    type="email" id="email" name="email" required
+                    placeholder="tu@correo.com" className="form-input"
+                    value={formData.email} onChange={handleChange}
                   />
                 </div>
-
-                <div className="form-row-2">
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="email">
-                      Correo electrónico *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      placeholder="tu@correo.com"
-                      className="form-input"
-                      value={formData.email}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="whatsapp">
-                      WhatsApp de contacto *
-                    </label>
-                    <input
-                      type="tel"
-                      id="whatsapp"
-                      name="whatsapp"
-                      required
-                      placeholder="+51 987 654 321"
-                      className="form-input"
-                      value={formData.whatsapp}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="city">
-                      Ciudad de residencia *
-                    </label>
-                    <select
-                      id="city"
-                      name="city"
-                      className="form-select"
-                      value={formData.city}
-                      onChange={handleChange}
-                    >
-                      <option value="Iquitos">Iquitos (Loreto)</option>
-                      <option value="Nauta">Nauta (Loreto)</option>
-                      <option value="Yurimaguas">Yurimaguas (Loreto)</option>
-                      <option value="Lima">Lima Metropolitana</option>
-                      <option value="Arequipa">Arequipa</option>
-                      <option value="Trujillo">Trujillo</option>
-                      <option value="Otra Ciudad Perú">Otra provincia del Perú</option>
-                      <option value="Internacional">Fuera del Perú</option>
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="modality">
-                      Modalidad de apoyo *
-                    </label>
-                    <select
-                      id="modality"
-                      name="modality"
-                      className="form-select"
-                      value={formData.modality}
-                      onChange={handleChange}
-                    >
-                      <option value="presencial">Presencial en Loreto (Expedición Fluvial)</option>
-                      <option value="remoto">100% Remoto (Digital / Apoyo a distancia)</option>
-                      <option value="mixto">Mixto (Remoto y viajo en campañas)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="area">
-                      Área de mayor interés *
-                    </label>
-                    <select
-                      id="area"
-                      name="area"
-                      className="form-select"
-                      value={formData.area}
-                      onChange={handleChange}
-                    >
-                      <option value="pedagogia">Talleres Pedagógicos y Lectura</option>
-                      <option value="arte">Arte, Música y Teatro Infantil</option>
-                      <option value="logistica">Logística Fluvial y Empaquetado</option>
-                      <option value="fotografia">Fotografía y Redes Sociales</option>
-                      <option value="salud">Apoyo Psicológico y Salud Básica</option>
-                      <option value="fondos">Alianzas y Búsqueda de Donantes</option>
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="availability">
-                      Disponibilidad de tiempo *
-                    </label>
-                    <select
-                      id="availability"
-                      name="availability"
-                      className="form-select"
-                      value={formData.availability}
-                      onChange={handleChange}
-                    >
-                      <option value="fines-de-semana">Fines de semana</option>
-                      <option value="campana-intensiva">Expediciones de 3 a 5 días</option>
-                      <option value="horas-semanales">4 a 6 horas por semana (Remoto)</option>
-                      <option value="flexible">Horarios flexibles</option>
-                    </select>
-                  </div>
-                </div>
-
                 <div className="form-group">
-                  <label className="form-label" htmlFor="motivation">
-                    ¿Qué te motiva a sumarte a Raíces del Futuro?
-                  </label>
-                  <textarea
-                    id="motivation"
-                    name="motivation"
-                    rows="3"
-                    className="form-textarea"
-                    placeholder="Cuéntanos tus ideas, experiencias o qué te inspira a ayudar a los niños de la selva..."
-                    value={formData.motivation}
-                    onChange={handleChange}
-                  ></textarea>
+                  <label className="form-label" htmlFor="whatsapp">WhatsApp *</label>
+                  <input
+                    type="tel" id="whatsapp" name="whatsapp" required
+                    placeholder="+51 987 654 321" className="form-input"
+                    value={formData.whatsapp} onChange={handleChange}
+                  />
                 </div>
+              </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="btn btn-primary btn-lg w-full"
-                >
-                  <IconHeart size={20} fill={true} />
-                  <span>{isSubmitting ? 'Generando tu credencial...' : 'Enviar mi postulación y obtener carné'}</span>
-                </button>
-              </form>
-            </div>
+              <div className="form-2col">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="city">Ciudad *</label>
+                  <select id="city" name="city" className="form-select" value={formData.city} onChange={handleChange}>
+                    <option value="Iquitos">Iquitos (Loreto)</option>
+                    <option value="Nauta">Nauta (Loreto)</option>
+                    <option value="Yurimaguas">Yurimaguas (Loreto)</option>
+                    <option value="Lima">Lima Metropolitana</option>
+                    <option value="Arequipa">Arequipa</option>
+                    <option value="Trujillo">Trujillo</option>
+                    <option value="Otra Ciudad Perú">Otra provincia del Perú</option>
+                    <option value="Internacional">Fuera del Perú</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="modality">Modalidad *</label>
+                  <select id="modality" name="modality" className="form-select" value={formData.modality} onChange={handleChange}>
+                    <option value="presencial">Presencial en Loreto</option>
+                    <option value="remoto">100% Remoto</option>
+                    <option value="mixto">Mixto</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-2col">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="area">Área de interés *</label>
+                  <select id="area" name="area" className="form-select" value={formData.area} onChange={handleChange}>
+                    <option value="pedagogia">Talleres Pedagógicos y Lectura</option>
+                    <option value="arte">Arte, Música y Teatro Infantil</option>
+                    <option value="logistica">Logística Fluvial y Acopio</option>
+                    <option value="fotografia">Fotografía y Redes Sociales</option>
+                    <option value="salud">Psicología y Salud Básica</option>
+                    <option value="fondos">Alianzas y Donantes</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="availability">Disponibilidad *</label>
+                  <select id="availability" name="availability" className="form-select" value={formData.availability} onChange={handleChange}>
+                    <option value="fines-de-semana">Fines de semana</option>
+                    <option value="campana-intensiva">Expediciones (3 a 5 días)</option>
+                    <option value="horas-semanales">4 a 6 h / semana (Remoto)</option>
+                    <option value="flexible">Horarios flexibles</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="motivation">¿Qué te inspira a sumarte?</label>
+                <textarea
+                  id="motivation" name="motivation" rows="2" className="form-textarea"
+                  placeholder="Cuéntanos brevemente tu motivación o experiencia..."
+                  value={formData.motivation} onChange={handleChange}
+                />
+              </div>
+
+              <button type="submit" disabled={isSubmitting} className="btn btn-gold btn-lg w-full">
+                <IconHeart size={18} fill={true} />
+                <span>{isSubmitting ? 'Emitiendo credencial...' : 'Inscribirme y generar mi carné'}</span>
+              </button>
+            </form>
           </div>
         </div>
       </div>
 
       <style>{`
-        .volunteer-section {
-          background: #ffffff;
-        }
-        .volunteer-interactive-grid {
-          display: grid;
-          grid-template-columns: 1fr 1.25fr;
-          gap: 3.5rem;
-          align-items: flex-start;
-        }
-        @media (max-width: 992px) {
-          .volunteer-interactive-grid {
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-          }
-        }
-        .vol-preview-col {
-          display: flex;
-          flex-direction: column;
-          gap: 1.5rem;
-        }
-        .badge-preview-title h3 {
-          font-size: 1.7rem;
-          margin-top: 0.5rem;
-          color: var(--color-primary-dark);
-        }
-        .badge-preview-title p {
-          font-size: 0.95rem;
-          color: var(--text-muted);
-        }
-        /* Live ID Card Styling */
-        .live-id-card {
-          background: linear-gradient(135deg, #0a2318 0%, #163829 60%, #1f4e38 100%);
-          border-radius: var(--radius-xl);
-          padding: 2.2rem 2.4rem;
-          color: #ffffff;
-          box-shadow: 0 16px 40px rgba(10, 35, 24, 0.35);
-          border: 2px solid #52b788;
-          position: relative;
-          overflow: hidden;
-        }
-        .id-card-top-pattern {
-          position: absolute;
-          top: -50px;
-          right: -50px;
-          width: 140px;
-          height: 140px;
-          background: radial-gradient(circle, rgba(231, 111, 81, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
-          border-radius: 50%;
-          pointer-events: none;
-        }
-        .id-card-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-bottom: 1.2rem;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-          margin-bottom: 1.5rem;
-        }
-        .id-brand {
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-        }
-        .id-logo-box {
-          width: 40px;
-          height: 40px;
-          background: linear-gradient(135deg, var(--color-emerald) 0%, var(--color-forest) 100%);
-          border-radius: 10px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .volunteer-editorial {
+          background: radial-gradient(circle at 15% 20%, #16422b 0%, #091d12 55%, #07180f 100%);
           color: #ffffff;
         }
-        .id-brand strong {
-          display: block;
-          font-size: 0.92rem;
-          letter-spacing: 0.04em;
+
+        .vol-split {
+          display: grid; grid-template-columns: 0.92fr 1.08fr;
+          gap: 3.5rem; align-items: start;
         }
-        .id-brand span {
-          display: block;
-          font-size: 0.72rem;
-          color: var(--color-mint-light);
-        }
-        .id-chip {
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          background: rgba(255, 255, 255, 0.12);
-          padding: 0.25rem 0.65rem;
-          border-radius: var(--radius-full);
-          font-size: 0.72rem;
-          font-weight: 800;
-          color: var(--color-sunset-gold);
-        }
-        .id-card-body {
-          display: flex;
-          gap: 1.5rem;
-          align-items: center;
-          margin-bottom: 1.6rem;
-        }
-        @media (max-width: 500px) {
-          .id-card-body {
-            flex-direction: column;
-            align-items: flex-start;
-          }
-        }
-        .avatar-placeholder {
-          width: 80px;
-          height: 80px;
-          border-radius: var(--radius-lg);
-          background: linear-gradient(135deg, #e76f51 0%, #f4a261 100%);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-family: var(--font-heading);
-          font-size: 2.2rem;
-          font-weight: 800;
-          color: #ffffff;
-          box-shadow: 0 8px 20px rgba(231, 111, 81, 0.35);
-          border: 2px solid #ffffff;
-        }
-        .id-user-info {
-          flex-grow: 1;
-        }
-        .id-label {
-          font-size: 0.72rem;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          color: #74c69d;
-          display: block;
-        }
-        .id-name {
-          font-size: 1.45rem;
-          color: #ffffff;
-          line-height: 1.2;
+        @media (max-width: 960px) { .vol-split { grid-template-columns: 1fr; } }
+
+        .passport-heading { margin-bottom: 1.5rem; }
+        .pass-tag {
+          display: inline-flex; align-items: center; gap: 0.4rem;
+          background: rgba(247, 197, 72, 0.16); color: var(--c-gold-bright);
+          border: 1px solid rgba(247, 197, 72, 0.35);
+          padding: 0.3rem 0.85rem; border-radius: 999px;
+          font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
           margin-bottom: 0.75rem;
         }
-        .id-tags-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 0.6rem;
-          margin-bottom: 0.5rem;
-        }
-        .id-tag-item {
-          display: flex;
-          flex-direction: column;
-        }
-        .tag-k {
-          font-size: 0.68rem;
-          color: #92b19e;
-          text-transform: uppercase;
-        }
-        .tag-v {
-          font-size: 0.84rem;
-          color: #ffffff;
-        }
-        .text-forest {
-          color: #74c69d !important;
-        }
-        .id-card-footer {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-top: 1.1rem;
-          border-top: 1px solid rgba(255, 255, 255, 0.15);
-          font-size: 0.76rem;
-        }
-        .id-slogan {
-          font-family: var(--font-heading);
-          font-style: italic;
-          color: #d8f3dc;
-        }
-        .id-code {
-          color: var(--color-sunset-gold);
-          font-weight: 800;
-          letter-spacing: 0.05em;
-        }
-        .vol-perks-list {
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-        }
-        .perk-item {
-          display: flex;
-          align-items: center;
-          gap: 0.65rem;
-          font-size: 0.92rem;
-          color: var(--text-main);
-          font-weight: 600;
-        }
-        .perk-ico {
-          color: var(--color-emerald);
-          flex-shrink: 0;
-        }
-        .volunteer-form-card {
-          padding: 2.8rem 3rem;
-        }
-        @media (max-width: 600px) {
-          .volunteer-form-card {
-            padding: 1.8rem 1.4rem;
-          }
-        }
-        .form-card-header {
+        .passport-heading h3 { font-size: 1.85rem; color: #ffffff; margin-bottom: 0.35rem; }
+        .passport-heading p { font-size: 0.92rem; color: rgba(255, 255, 255, 0.7); }
+
+        /* ── EMBOSSED PASSPORT CARD ── */
+        .passport-card {
+          position: relative;
+          background: linear-gradient(145deg, #17442d 0%, #0b2416 100%);
+          border: 1px solid rgba(247, 197, 72, 0.45);
+          border-radius: 24px;
+          padding: 1.75rem;
+          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
           margin-bottom: 1.8rem;
+          overflow: hidden;
         }
-        .form-card-header h3 {
-          font-size: 1.7rem;
-          margin-bottom: 0.35rem;
+        .passport-foil-strip {
+          position: absolute; top: 0; left: 0; right: 0; height: 5px;
+          background: linear-gradient(90deg, var(--c-gold), var(--c-gold-bright), var(--c-sage));
         }
-        .form-card-header p {
-          font-size: 0.95rem;
-          color: var(--text-muted);
+
+        .passport-head {
+          display: flex; justify-content: space-between; align-items: center;
+          padding-bottom: 1.1rem; margin-bottom: 1.25rem;
+          border-bottom: 1px solid rgba(183, 240, 207, 0.15);
         }
-        .form-alert-error {
-          background: #fee2e2;
-          color: #991b1b;
-          padding: 0.85rem 1.1rem;
-          border-radius: var(--radius-md);
-          font-size: 0.88rem;
-          font-weight: 600;
-          margin-bottom: 1.5rem;
+        .pass-brand { display: flex; align-items: center; gap: 0.7rem; }
+        .pass-seal {
+          width: 38px; height: 38px; border-radius: 50%;
+          background: linear-gradient(135deg, var(--c-gold), var(--c-gold-bright));
+          color: var(--bg-jungle);
+          display: flex; align-items: center; justify-content: center;
         }
-        .form-row-2 {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 1.1rem;
+        .pass-brand strong { display: block; font-family: var(--font-h); font-size: 0.98rem; color: #ffffff; }
+        .pass-brand span { font-size: 0.7rem; color: var(--c-mint); }
+
+        .pass-year {
+          display: inline-flex; align-items: center; gap: 0.35rem;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          padding: 0.25rem 0.7rem; border-radius: 999px;
+          font-size: 0.72rem; font-weight: 800; color: var(--c-gold-bright);
         }
-        @media (max-width: 600px) {
-          .form-row-2 {
-            grid-template-columns: 1fr;
-            gap: 0;
-          }
+
+        .passport-body { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1.2rem; }
+        .pass-avatar {
+          width: 66px; height: 66px; border-radius: 18px;
+          background: linear-gradient(135deg, var(--c-gold-bright), var(--c-terracotta));
+          color: var(--bg-jungle);
+          font-family: var(--font-h); font-size: 2rem; font-weight: 800;
+          display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
+        .pass-details small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-mint); }
+        .pass-details h4 { font-size: 1.35rem; color: #ffffff; margin-bottom: 0.5rem; }
+        .pass-grid { display: flex; gap: 1.5rem; }
+        .pass-grid strong { font-size: 0.85rem; color: #ffffff; }
+
+        .passport-mission {
+          background: rgba(7, 24, 15, 0.55);
+          border: 1px solid rgba(183, 240, 207, 0.16);
+          padding: 0.8rem 1rem; border-radius: 12px;
+          margin-bottom: 1.15rem;
+        }
+        .passport-mission small { display: block; font-size: 0.68rem; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+        .passport-mission strong { font-size: 0.92rem; color: var(--c-gold-bright); }
+
+        .passport-foot {
+          display: flex; justify-content: space-between; align-items: center;
+          font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); font-style: italic;
+        }
+        .passport-foot code {
+          font-style: normal; font-weight: 800; color: var(--c-mint);
+          background: rgba(183, 240, 207, 0.12); padding: 0.2rem 0.55rem; border-radius: 6px;
+        }
+
+        .vol-perks { display: flex; flex-direction: column; gap: 0.65rem; }
+        .v-perk {
+          display: flex; align-items: center; gap: 0.65rem;
+          font-size: 0.88rem; color: rgba(242, 247, 244, 0.85);
+        }
+        .v-perk svg { color: var(--c-gold-bright); flex-shrink: 0; }
+
+        /* ── FORM BOX ── */
+        .vol-form-box {
+          background: var(--bg-ivory);
+          color: var(--ink);
+          border-radius: 26px;
+          padding: 2.5rem;
+          box-shadow: var(--shadow-deep);
+        }
+        @media (max-width: 600px) { .vol-form-box { padding: 1.75rem; } }
+        .vol-form-box h3 { font-size: 1.7rem; color: var(--ink); margin-bottom: 0.3rem; }
+        .vol-form-sub { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.6rem; }
+        .vol-err {
+          background: #fde8e4; color: #b42318; padding: 0.8rem 1rem;
+          border-radius: 12px; font-size: 0.86rem; font-weight: 700; margin-bottom: 1.2rem;
+        }
+        .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 600px) { .form-2col { grid-template-columns: 1fr; } }
       `}</style>
     </section>
   );

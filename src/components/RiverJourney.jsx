@@ -6,217 +6,172 @@ export const RiverJourney = ({ onDonateToStop }) => {
 
   const riverStops = [
     {
-      id: "zarpe",
-      name: "Puerto Bellavista Nanay (Iquitos)",
-      river: "Río Nanay • Km 0",
-      time: "Punto de Partida",
-      badge: "Centro Logístico",
-      badgeClass: "badge-green",
-      students: "Hub de Acopio y Clasificación",
-      teacher: "Equipo de Voluntarios en Puerto",
-      suppliesNeeded: "Combustible fluvial, toldos impermeables y cajas selladas",
-      quote: "Desde aquí zarpan las embarcaciones con los cargamentos de esperanza hacia las comunidades más apartadas.",
-      image: "/images/rio-amazonas-aerea.jpg",
-      distancePct: 5
+      id: 'zarpe',
+      name: 'Puerto Bellavista Nanay (Iquitos)',
+      river: 'Río Nanay · Km 0',
+      time: 'Punto de Partida',
+      badge: 'Centro Logístico',
+      students: 'Hub de Acopio y Clasificación',
+      teacher: 'Equipo de Voluntarios en Puerto',
+      suppliesNeeded: 'Combustible fluvial, toldos impermeables y cajas selladas',
+      quote: 'Desde aquí zarpan las embarcaciones con cargamentos de esperanza hacia las comunidades más apartadas.',
+      image: '/images/rio-amazonas-aerea.jpg',
+      distancePct: 6
     },
     {
-      id: "padre-cocha",
-      name: "Comunidad Nativa Padre Cocha",
-      river: "Río Nanay",
-      time: "45 minutos en peque-peque",
-      badge: "Urgencia Alta",
-      badgeClass: "badge-urgent",
-      students: "280 escolares (Primaria y Secundaria)",
-      teacher: "Prof. Manuel Shahuano",
-      suppliesNeeded: "35 mochilas impermeables, 120 cuadernos, lámparas solares",
-      quote: "Los niños navegan cada mañana en canoa. Verlos recibir sus libros es la mayor recompensa para un docente rural.",
-      image: "/images/ninos-canoa-rio.jpg",
+      id: 'padre-cocha',
+      name: 'Comunidad Nativa Padre Cocha',
+      river: 'Río Nanay',
+      time: '45 min en peque-peque',
+      badge: 'Urgencia Alta',
+      students: '280 escolares (Primaria y Secundaria)',
+      teacher: 'Prof. Manuel Shahuano',
+      suppliesNeeded: '35 mochilas impermeables, 120 cuadernos, lámparas solares',
+      quote: 'Los niños navegan cada mañana en canoa. Verlos recibir sus libros es la mayor recompensa para un docente rural.',
+      image: '/images/ninos-canoa-rio.jpg',
       distancePct: 24
     },
     {
-      id: "san-rafael",
-      name: "Comunidad Campesina San Rafael",
-      river: "Río Amazonas",
-      time: "2 horas y media río abajo",
-      badge: "Urgencia Crítica",
-      badgeClass: "badge-urgent",
-      students: "195 estudiantes",
-      teacher: "Prof. Gladis Murayari",
-      suppliesNeeded: "195 kits escolares integrales y 4 pizarras acrílicas",
-      quote: "Las inundaciones de creciente dañan los cuadernos. Necesitamos mochilas que mantengan los útiles secos.",
-      image: "/images/escuela-rural-patio.jpg",
+      id: 'san-rafael',
+      name: 'Comunidad Campesina San Rafael',
+      river: 'Río Amazonas',
+      time: '2.5 horas río abajo',
+      badge: 'Urgencia Crítica',
+      students: '195 estudiantes',
+      teacher: 'Prof. Gladis Murayari',
+      suppliesNeeded: '195 kits escolares integrales y 4 pizarras acrílicas',
+      quote: 'Las inundaciones dañan los cuadernos. Necesitamos mochilas que mantengan los útiles secos.',
+      image: '/images/escuela-rural-patio.jpg',
       distancePct: 44
     },
     {
-      id: "oran",
-      name: "Comunidad Ribereña Orán",
-      river: "Bajo Amazonas",
-      time: "3 horas y media en lancha",
-      badge: "Rincón de Lectura",
-      badgeClass: "badge-warm",
-      students: "220 niños y jóvenes",
-      teacher: "Prof. Jorge Inuma",
-      suppliesNeeded: "Cuentos infantiles ilustrados y enciclopedias amazónicas",
-      quote: "Impulsamos huertos escolares pero nos faltan libros de consulta para que los chicos investiguen.",
-      image: "/images/ninos-abrazados-aldea.jpg",
-      distancePct: 65
+      id: 'oran',
+      name: 'Comunidad Ribereña Orán',
+      river: 'Bajo Amazonas',
+      time: '3.5 horas en lancha',
+      badge: 'Rincón de Lectura',
+      students: '220 niños y jóvenes',
+      teacher: 'Prof. Jorge Inuma',
+      suppliesNeeded: 'Cuentos infantiles ilustrados y enciclopedias amazónicas',
+      quote: 'Impulsamos huertos escolares pero nos faltan libros de consulta para que los chicos investiguen.',
+      image: '/images/ninos-abrazados-aldea.jpg',
+      distancePct: 64
     },
     {
-      id: "dos-de-mayo",
-      name: "Caserío Dos de Mayo",
-      river: "Río Ucayali",
-      time: "5 horas en motonave",
-      badge: "Escuela Unidocente",
-      badgeClass: "badge-urgent",
-      students: "140 escolares",
-      teacher: "Prof. Nery Tapullima",
-      suppliesNeeded: "Calzado escolar resistente, botiquín comunal y cuadernos",
-      quote: "Enseño a 6 grados en un solo salón de madera. Todo cuaderno y color aquí se cuida como un tesoro.",
-      image: "/images/aula-rural-clases.jpg",
-      distancePct: 83
+      id: 'dos-de-mayo',
+      name: 'Caserío Dos de Mayo',
+      river: 'Río Ucayali',
+      time: '5 horas en motonave',
+      badge: 'Escuela Unidocente',
+      students: '140 escolares',
+      teacher: 'Prof. Nery Tapullima',
+      suppliesNeeded: 'Calzado escolar resistente, botiquín comunal y cuadernos',
+      quote: 'Enseño a 6 grados en un solo salón de madera. Todo cuaderno y color aquí se cuida como un tesoro.',
+      image: '/images/aula-rural-clases.jpg',
+      distancePct: 82
     },
     {
-      id: "santa-rosa",
-      name: "Comunidad Santa Rosa del Amazonas",
-      river: "Río Amazonas (Frontera)",
-      time: "8 horas en deslizador",
-      badge: "Frontera Viva",
-      badgeClass: "badge-warm",
-      students: "310 estudiantes",
-      teacher: "Prof. Carlos Pizango",
-      suppliesNeeded: "Material didáctico para ciencias, diccionarios y lupas",
-      quote: "Hacer patria en la frontera de Loreto es educar con dignidad a nuestros niños ribereños.",
-      image: "/images/comunidad-bienvenida.webp",
-      distancePct: 98
+      id: 'santa-rosa',
+      name: 'Santa Rosa del Amazonas',
+      river: 'Triple Frontera',
+      time: '8 horas en deslizador',
+      badge: 'Frontera Viva',
+      students: '310 estudiantes',
+      teacher: 'Prof. Carlos Pizango',
+      suppliesNeeded: 'Material didáctico para ciencias, diccionarios y lupas',
+      quote: 'Hacer patria en la frontera de Loreto es educar con dignidad a nuestros niños ribereños.',
+      image: '/images/comunidad-bienvenida.webp',
+      distancePct: 96
     }
   ];
 
   const currentStop = riverStops[activeStopIndex];
 
   return (
-    <section id="ruta-fluvial" className="river-journey-section section-padding">
+    <section id="ruta-fluvial" className="river-expedition section-padding">
       <div className="container">
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">
-            <IconBoat size={16} />
-            <span>Mapa Fluvial Interactivo</span>
-          </span>
-          <h2 className="section-title">
-            La Ruta de la Esperanza: Navegando los ríos de Loreto
-          </h2>
-          <p className="section-subtitle">
-            Haz clic en los puertos y comunidades a lo largo del río para seguir la trayectoria de nuestras lanchas y ver las necesidades en cada orilla.
+        <div className="editorial-header on-dark">
+          <div>
+            <span className="editorial-kicker">02 · Mapa Fluvial Interactivo</span>
+            <h2 className="editorial-title">
+              La Ruta de la Esperanza <em>por el río</em>
+            </h2>
+          </div>
+          <p className="editorial-lead">
+            Selecciona cada puerto a lo largo de la expedición para seguir el recorrido de nuestras lanchas y conocer qué necesita cada escuela ribereña.
           </p>
         </div>
 
-        {/* River Track Navigation Bar */}
-        <div className="river-track-wrapper">
-          <div className="river-track-line">
-            <div
-              className="river-track-progress"
-              style={{ width: `${currentStop.distancePct}%` }}
-            ></div>
-
-            {/* Animated Boat Marker */}
-            <div
-              className="river-boat-indicator"
-              style={{ left: `${currentStop.distancePct}%` }}
-            >
-              <div className="boat-icon-bubble animate-float">
-                <IconBoat size={22} />
-              </div>
-              <span className="boat-tag-label">{currentStop.time}</span>
+        {/* Interactive Nautical Track */}
+        <div className="nautical-track">
+          <div className="track-rail">
+            <div className="track-progress" style={{ width: `${currentStop.distancePct}%` }} />
+            <div className="track-boat" style={{ left: `${currentStop.distancePct}%` }}>
+              <IconBoat size={18} />
             </div>
           </div>
 
-          {/* River Ports / Stops clickable points */}
-          <div className="river-stops-bar">
+          <div className="stops-row">
             {riverStops.map((stop, idx) => (
               <button
                 key={stop.id}
                 type="button"
-                className={`river-stop-btn ${activeStopIndex === idx ? 'active' : ''}`}
+                className={`stop-node ${activeStopIndex === idx ? 'active' : ''}`}
                 onClick={() => setActiveStopIndex(idx)}
               >
-                <div className="stop-marker-circle">
-                  <span className="stop-index-num">{idx + 1}</span>
-                </div>
-                <div className="stop-meta-text">
-                  <span className="stop-name-label">{stop.name.split(' (')[0]}</span>
-                  <span className="stop-river-label">{stop.river}</span>
-                </div>
+                <span className="node-index">0{idx + 1}</span>
+                <span className="node-name">{stop.name.replace('Comunidad Nativa ', '').replace('Comunidad Campesina ', '').replace('Comunidad Ribereña ', '').replace('Caserío ', '')}</span>
+                <span className="node-time">{stop.time}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Active River Port Showcase Card */}
-        <div className="river-active-showcase card-base">
-          <div className="showcase-visual-col">
-            <img
-              src={currentStop.image}
-              alt={currentStop.name}
-              className="showcase-photo"
-            />
-            <div className="showcase-badge-overlay">
-              <span className={`badge ${currentStop.badgeClass}`}>
-                {currentStop.badge}
-              </span>
-              <span className="showcase-time-pill">
-                <IconBoat size={14} />
-                {currentStop.time}
-              </span>
+        {/* Field Dispatch Showcase */}
+        <div className="dispatch-card">
+          <div className="dispatch-photo">
+            <img src={currentStop.image} alt={currentStop.name} />
+            <div className="dispatch-photo-tag">
+              <IconMapPin size={14} />
+              <span>{currentStop.river} · {currentStop.time}</span>
             </div>
           </div>
 
-          <div className="showcase-info-col">
-            <div className="showcase-header">
-              <div className="showcase-river-tag">
-                <IconMapPin size={16} />
-                <span>{currentStop.river}</span>
-              </div>
-              <h3 className="showcase-title">{currentStop.name}</h3>
+          <div className="dispatch-body">
+            <div className="dispatch-top">
+              <span className="dispatch-badge">{currentStop.badge}</span>
+              <span className="dispatch-coord">Parada 0{activeStopIndex + 1} / 06</span>
             </div>
 
-            <div className="showcase-quote-box">
-              <p>«{currentStop.quote}»</p>
-              <span className="quote-author">— {currentStop.teacher}</span>
-            </div>
+            <h3 className="dispatch-title">{currentStop.name}</h3>
+            <blockquote className="dispatch-quote">«{currentStop.quote}»</blockquote>
 
-            <div className="showcase-specs-list">
-              <div className="showcase-spec">
-                <IconUsers size={18} className="spec-ico" />
+            <div className="dispatch-meta-grid">
+              <div className="d-meta">
+                <IconUsers size={16} />
                 <div>
-                  <strong>Población estudiantil:</strong>
-                  <span>{currentStop.students}</span>
+                  <small>Población Escolar</small>
+                  <strong>{currentStop.students}</strong>
                 </div>
               </div>
-              <div className="showcase-spec">
-                <IconBook size={18} className="spec-ico" />
+              <div className="d-meta">
+                <IconBook size={16} />
                 <div>
-                  <strong>Cargamento prioritario en ruta:</strong>
-                  <span>{currentStop.suppliesNeeded}</span>
+                  <small>Carga Prioritaria</small>
+                  <strong>{currentStop.suppliesNeeded}</strong>
                 </div>
               </div>
             </div>
 
-            <div className="showcase-actions">
+            <div className="dispatch-footer">
+              <span className="d-teacher">A cargo: <strong>{currentStop.teacher}</strong></span>
               <button
                 type="button"
-                className="btn btn-accent btn-md"
+                className="btn btn-gold"
                 onClick={() => onDonateToStop(currentStop)}
               >
-                <IconHeart size={18} fill={true} />
-                <span>Enviar materiales a este puerto</span>
-              </button>
-
-              <button
-                type="button"
-                className="btn btn-outline btn-md"
-                onClick={() => setActiveStopIndex((activeStopIndex + 1) % riverStops.length)}
-              >
-                <span>Navegar al siguiente puerto →</span>
+                <IconHeart size={16} fill={true} />
+                <span>Enviar ayuda a esta orilla</span>
               </button>
             </div>
           </div>
@@ -224,247 +179,145 @@ export const RiverJourney = ({ onDonateToStop }) => {
       </div>
 
       <style>{`
-        .river-journey-section {
-          background: linear-gradient(180deg, #ffffff 0%, #f7f3ec 50%, #ffffff 100%);
-          position: relative;
+        .river-expedition {
+          background: radial-gradient(ellipse at top right, #16422b 0%, #0a2014 55%, #07180f 100%);
+          color: #ffffff;
         }
-        .river-track-wrapper {
-          position: relative;
-          margin-bottom: 3.5rem;
-          padding: 3rem 1.5rem 1.5rem 1.5rem;
-          background: #0a2318;
-          border-radius: var(--radius-xl);
-          box-shadow: 0 16px 40px rgba(10, 35, 24, 0.25);
-          border: 1px solid rgba(82, 183, 136, 0.3);
-          overflow-x: auto;
+
+        .nautical-track {
+          margin-bottom: 3rem;
         }
-        .river-track-line {
+        .track-rail {
           position: relative;
-          height: 8px;
-          background: rgba(255, 255, 255, 0.15);
-          border-radius: var(--radius-full);
-          margin-bottom: 3.5rem;
-          margin-top: 2rem;
+          height: 6px;
+          background: rgba(183, 240, 207, 0.16);
+          border-radius: 999px;
+          margin: 1.5rem 0 2rem;
         }
-        .river-track-progress {
-          position: absolute;
-          top: 0;
-          left: 0;
+        .track-progress {
           height: 100%;
-          background: linear-gradient(90deg, #52b788 0%, #e76f51 100%);
-          border-radius: var(--radius-full);
-          transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+          border-radius: 999px;
+          background: linear-gradient(90deg, var(--c-sage), var(--c-gold-bright));
+          transition: width 0.55s var(--ease);
         }
-        .river-boat-indicator {
+        .track-boat {
           position: absolute;
           top: 50%;
           transform: translate(-50%, -50%);
-          transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          pointer-events: none;
-          z-index: 5;
-        }
-        .boat-icon-bubble {
-          width: 48px;
-          height: 48px;
+          width: 42px; height: 42px;
           border-radius: 50%;
-          background: linear-gradient(135deg, #e76f51 0%, #c04d30 100%);
-          color: #ffffff;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 0 25px rgba(231, 111, 81, 0.65);
-          border: 3px solid #ffffff;
+          background: var(--c-gold-bright);
+          color: var(--bg-jungle);
+          display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 0 24px rgba(247, 197, 72, 0.65);
+          transition: left 0.55s var(--ease);
         }
-        .boat-tag-label {
-          font-size: 0.72rem;
-          font-weight: 800;
-          color: #ffffff;
-          background: rgba(10, 35, 24, 0.95);
-          padding: 0.2rem 0.6rem;
-          border-radius: var(--radius-full);
-          white-space: nowrap;
-          margin-top: 0.35rem;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .river-stops-bar {
+
+        .stops-row {
           display: grid;
           grid-template-columns: repeat(6, 1fr);
-          gap: 1rem;
-          min-width: 780px;
-        }
-        .river-stop-btn {
-          background: none;
-          border: none;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-          cursor: pointer;
-          gap: 0.6rem;
-          transition: transform 0.2s ease;
-        }
-        .river-stop-btn:hover {
-          transform: translateY(-2px);
-        }
-        .stop-marker-circle {
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.2);
-          border: 2px solid rgba(255, 255, 255, 0.4);
-          color: #ffffff;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-weight: 800;
-          font-size: 0.85rem;
-          transition: all 0.3s ease;
-        }
-        .river-stop-btn.active .stop-marker-circle {
-          background: #52b788;
-          border-color: #ffffff;
-          box-shadow: 0 0 16px rgba(82, 183, 136, 0.7);
-          transform: scale(1.15);
-        }
-        .stop-name-label {
-          display: block;
-          font-size: 0.82rem;
-          font-weight: 700;
-          color: #ffffff;
-          line-height: 1.2;
-          margin-bottom: 0.2rem;
-        }
-        .stop-river-label {
-          display: block;
-          font-size: 0.7rem;
-          color: #74c69d;
-        }
-        /* Showcase card */
-        .river-active-showcase {
-          display: grid;
-          grid-template-columns: 1fr 1.25fr;
-          overflow: hidden;
-          background: #ffffff;
-          border: 1px solid var(--border-light);
-          box-shadow: var(--shadow-xl);
-        }
-        @media (max-width: 900px) {
-          .river-active-showcase {
-            grid-template-columns: 1fr;
-          }
-        }
-        .showcase-visual-col {
-          position: relative;
-          min-height: 360px;
-        }
-        .showcase-photo {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-        .showcase-badge-overlay {
-          position: absolute;
-          top: 18px;
-          left: 18px;
-          display: flex;
-          align-items: center;
-          gap: 0.6rem;
-        }
-        .showcase-time-pill {
-          background: rgba(10, 35, 24, 0.85);
-          backdrop-filter: blur(8px);
-          color: #ffffff;
-          font-size: 0.78rem;
-          font-weight: 700;
-          padding: 0.35rem 0.8rem;
-          border-radius: var(--radius-full);
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-        }
-        .showcase-info-col {
-          padding: 3rem 3.2rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-        }
-        @media (max-width: 600px) {
-          .showcase-info-col {
-            padding: 2rem 1.6rem;
-          }
-        }
-        .showcase-river-tag {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.4rem;
-          font-size: 0.82rem;
-          font-weight: 700;
-          color: var(--color-forest-medium);
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          margin-bottom: 0.4rem;
-        }
-        .showcase-title {
-          font-size: 2rem;
-          color: var(--color-primary-dark);
-          margin-bottom: 1.2rem;
-        }
-        .showcase-quote-box {
-          background: #fcf9f4;
-          border-left: 4px solid var(--color-sunset-gold);
-          padding: 1.1rem 1.4rem;
-          border-radius: 4px;
-          margin-bottom: 1.5rem;
-        }
-        .showcase-quote-box p {
-          font-family: var(--font-heading);
-          font-style: italic;
-          font-size: 1.05rem;
-          color: var(--color-primary-dark);
-          line-height: 1.5;
-          margin-bottom: 0.35rem;
-        }
-        .quote-author {
-          font-size: 0.82rem;
-          color: var(--color-terracotta);
-          font-weight: 700;
-        }
-        .showcase-specs-list {
-          display: flex;
-          flex-direction: column;
-          gap: 0.9rem;
-          margin-bottom: 2rem;
-        }
-        .showcase-spec {
-          display: flex;
-          align-items: flex-start;
           gap: 0.75rem;
-          font-size: 0.92rem;
         }
-        .spec-ico {
-          color: var(--color-forest);
-          flex-shrink: 0;
-          margin-top: 3px;
+        @media (max-width: 1024px) { .stops-row { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 580px)  { .stops-row { grid-template-columns: repeat(2, 1fr); } }
+
+        .stop-node {
+          text-align: left;
+          padding: 0.9rem 1rem;
+          border-radius: 14px;
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid rgba(183, 240, 207, 0.14);
+          color: rgba(255, 255, 255, 0.72);
+          cursor: pointer;
+          transition: all 0.3s var(--ease);
+          display: flex; flex-direction: column; gap: 0.25rem;
         }
-        .showcase-spec strong {
-          display: block;
-          color: var(--color-primary-dark);
-          font-size: 0.84rem;
+        .stop-node:hover {
+          background: rgba(255, 255, 255, 0.09);
+          border-color: rgba(183, 240, 207, 0.35);
+          color: #ffffff;
+        }
+        .stop-node.active {
+          background: var(--bg-ivory);
+          border-color: var(--bg-ivory);
+          color: var(--ink);
+          transform: translateY(-4px);
+          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+        }
+        .node-index {
+          font-size: 0.7rem; font-weight: 800; color: var(--c-gold-bright);
+        }
+        .stop-node.active .node-index { color: var(--c-terracotta); }
+        .node-name { font-weight: 700; font-size: 0.86rem; line-height: 1.25; }
+        .node-time { font-size: 0.72rem; opacity: 0.7; }
+
+        /* ── DISPATCH CARD ── */
+        .dispatch-card {
+          display: grid;
+          grid-template-columns: 0.95fr 1.05fr;
+          background: var(--bg-ivory);
+          color: var(--ink);
+          border-radius: 28px;
+          overflow: hidden;
+          box-shadow: var(--shadow-deep);
+        }
+        @media (max-width: 900px) { .dispatch-card { grid-template-columns: 1fr; } }
+
+        .dispatch-photo { position: relative; min-height: 360px; }
+        .dispatch-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .dispatch-photo-tag {
+          position: absolute; bottom: 1.25rem; left: 1.25rem;
+          display: inline-flex; align-items: center; gap: 0.45rem;
+          background: rgba(7, 24, 15, 0.88);
+          color: var(--c-mint);
+          padding: 0.45rem 0.95rem;
+          border-radius: 999px;
+          font-size: 0.78rem; font-weight: 700;
+        }
+
+        .dispatch-body {
+          padding: 2.8rem;
+          display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+        }
+        @media (max-width: 600px) { .dispatch-body { padding: 1.8rem; } }
+
+        .dispatch-top { display: flex; justify-content: space-between; align-items: center; }
+        .dispatch-badge {
+          background: #fde8e4; color: var(--c-terracotta-dk);
+          font-size: 0.75rem; font-weight: 800; padding: 0.3rem 0.85rem;
+          border-radius: 999px;
+        }
+        .dispatch-coord {
+          font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); letter-spacing: 0.08em;
           text-transform: uppercase;
-          letter-spacing: 0.03em;
         }
-        .showcase-spec span {
-          color: var(--text-muted);
+
+        .dispatch-title { font-size: 2rem; color: var(--ink); line-height: 1.12; }
+        .dispatch-quote {
+          font-family: var(--font-h); font-style: italic;
+          font-size: 1.08rem; color: var(--ink-muted); line-height: 1.55;
+          border-left: 3px solid var(--c-gold); padding-left: 1rem;
         }
-        .showcase-actions {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-          flex-wrap: wrap;
+
+        .dispatch-meta-grid {
+          display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+          background: var(--bg-cream);
+          padding: 1.1rem 1.25rem;
+          border-radius: 16px;
+          border: 1px solid var(--line-dark);
         }
+        @media (max-width: 580px) { .dispatch-meta-grid { grid-template-columns: 1fr; } }
+
+        .d-meta { display: flex; align-items: flex-start; gap: 0.65rem; }
+        .d-meta svg { color: var(--c-emerald); margin-top: 3px; flex-shrink: 0; }
+        .d-meta small { display: block; font-size: 0.72rem; color: var(--ink-soft); font-weight: 700; text-transform: uppercase; }
+        .d-meta strong { font-size: 0.88rem; color: var(--ink); line-height: 1.35; display: block; }
+
+        .dispatch-footer {
+          display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+          padding-top: 0.75rem; border-top: 1px solid var(--line-dark);
+        }
+        .d-teacher { font-size: 0.86rem; color: var(--ink-muted); }
       `}</style>
     </section>
   );
