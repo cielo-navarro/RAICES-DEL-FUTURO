@@ -197,6 +197,7 @@ export const ContactSection = () => {
           display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
         }
         @media (max-width: 900px) { .contact-split { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .c-form-box, .faq-box { padding: 1.4rem; } }
 
         .c-form-box, .faq-box {
           background: var(--bg-ivory); border: 1px solid var(--line-dark);

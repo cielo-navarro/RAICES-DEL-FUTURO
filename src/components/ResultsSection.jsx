@@ -289,6 +289,10 @@ export const ResultsSection = () => {
           box-shadow: var(--shadow-editorial);
         }
         @media (max-width: 860px) { .voices-stage { grid-template-columns: 1fr; padding: 2.2rem; gap: 2rem; } }
+        @media (max-width: 600px) {
+          .ba-panel { padding: 1.35rem; }
+          .voices-stage { padding: 1.45rem; gap: 1.5rem; }
+        }
 
         .voices-kicker {
           display: inline-block; font-size: 0.74rem; font-weight: 800;

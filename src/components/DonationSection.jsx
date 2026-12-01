@@ -417,7 +417,9 @@ export const DonationSection = ({ onDonationRegistered, preselectedResource }) =
         .don-split, .eco-bottom {
           display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 2.5rem; align-items: start;
         }
+        .don-split > *, .eco-bottom > * { min-width: 0; }
         @media (max-width: 920px) { .don-split, .eco-bottom { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .don-form-card { padding: 1.4rem; } }
 
         .acopio-col h3, .banks-col h4 { font-size: 1.6rem; color: var(--ink); margin-bottom: 0.4rem; }
         .acopio-sub { font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 1.5rem; }

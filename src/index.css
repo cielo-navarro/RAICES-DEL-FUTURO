@@ -624,6 +624,7 @@ textarea {
     min-width: 0;
     overflow: hidden;
   }
+
   .mc-track {
     display: flex !important;
     flex-direction: row !important;
@@ -638,10 +639,12 @@ textarea {
     border: none !important;
     background: transparent !important;
   }
+
   .mc-track::-webkit-scrollbar {
     display: none;
   }
-  .mc-track > * {
+
+  .mc-track>* {
     flex: 0 0 var(--mc-slide-w, 84%) !important;
     scroll-snap-align: start;
     min-width: 0;
@@ -656,12 +659,14 @@ textarea {
     margin-bottom: 2.2rem;
     padding: 0 0.15rem;
   }
+
   .mc-dots {
     display: flex;
     align-items: center;
     gap: 0.38rem;
     flex-wrap: wrap;
   }
+
   .mc-dot {
     width: 7px;
     height: 7px;
@@ -672,13 +677,16 @@ textarea {
     background: rgba(14, 33, 22, 0.2);
     transition: all 0.25s var(--ease);
   }
+
   .mc-dot.active {
     width: 20px;
     background: var(--bg-forest);
   }
+
   .mc-dark .mc-dot {
     background: rgba(183, 240, 207, 0.28);
   }
+
   .mc-dark .mc-dot.active {
     background: var(--c-gold-bright);
   }
@@ -689,6 +697,7 @@ textarea {
     gap: 0.4rem;
     flex-shrink: 0;
   }
+
   .mc-counter {
     font-size: 0.74rem;
     font-weight: 800;
@@ -696,9 +705,11 @@ textarea {
     color: var(--ink-muted);
     margin-right: 0.2rem;
   }
+
   .mc-dark .mc-counter {
     color: rgba(255, 255, 255, 0.75);
   }
+
   .mc-arrow {
     width: 34px;
     height: 34px;
@@ -714,6 +725,7 @@ textarea {
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(7, 24, 15, 0.08);
   }
+
   .mc-dark .mc-arrow {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(183, 240, 207, 0.3);

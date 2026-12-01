@@ -242,6 +242,11 @@ export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
         .p-actions {
           display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
         }
+        .p-actions .btn {
+          white-space: nowrap;
+          padding: 0.65rem 0.75rem;
+          font-size: 0.8rem;
+        }
       `}</style>
     </section>
   );

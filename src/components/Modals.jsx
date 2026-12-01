@@ -196,6 +196,12 @@ export const CommunityModal = ({ community, onClose, onDonateToCommunity }) => {
             display: flex;
             gap: 1rem;
           }
+          @media (max-width: 580px) {
+            .modal-body-content { padding: 1.35rem 1.35rem 1.65rem; }
+            .modal-title-row { flex-direction: column; gap: 0.5rem; }
+            .modal-actions-row { flex-direction: column-reverse; }
+            .modal-actions-row .btn { width: 100%; }
+          }
           .flex-grow {
             flex-grow: 1;
           }
@@ -334,6 +340,16 @@ export const HelpModal = ({ isOpen, onClose, onSelectOption }) => {
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--color-forest);
+          }
+          @media (max-width: 600px) {
+            .help-modal-box { padding: 1.5rem 1.25rem; }
+            .help-modal-header h2 { font-size: 1.55rem; }
+            .help-opt-card {
+              padding: 1.15rem;
+              grid-template-columns: 44px 1fr;
+              column-gap: 0.9rem;
+            }
+            .opt-icon-circle { width: 44px; height: 44px; border-radius: 12px; }
           }
         `}</style>
       </div>
@@ -501,6 +517,11 @@ export const VolunteerBadgeModal = ({ volunteerData, onClose }) => {
             display: flex;
             flex-direction: column;
             gap: 0.65rem;
+          }
+          @media (max-width: 540px) {
+            .badge-modal-box { padding: 1.35rem; }
+            .badge-visual-card { padding: 1.25rem; }
+            .badge-detail-row { flex-direction: column; gap: 0.15rem; }
           }
         `}</style>
       </div>

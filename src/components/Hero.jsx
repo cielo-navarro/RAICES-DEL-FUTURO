@@ -163,7 +163,7 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
         .hero-editorial {
           position: relative;
           min-height: 100vh;
-          padding: 120px 0 4rem;
+          padding: clamp(92px, 11vh, 126px) 0 clamp(2.5rem, 5vh, 4rem);
           background-color: var(--bg-jungle);
           overflow: hidden;
           display: flex;
@@ -190,9 +190,9 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
         .hero-main-grid {
           display: grid;
           grid-template-columns: 1.08fr 0.92fr;
-          gap: 4.5rem;
+          gap: clamp(2rem, 4vw, 4.5rem);
           align-items: center;
-          margin-bottom: 4rem;
+          margin-bottom: clamp(2.2rem, 4vw, 4rem);
         }
         .hero-main-grid > * { min-width: 0; }
         @media (max-width: 1024px) {
@@ -342,12 +342,14 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
         .triptych-float-class strong { font-size: 0.96rem; color: #ffffff; }
 
         @media (max-width: 1024px) {
+          .hero-triptych { max-width: 480px; width: 100%; margin: 0 auto; }
           .triptych-main-arch { margin: 0 auto; max-width: 400px; }
-          .triptych-float-canoe { left: 4%; }
-          .triptych-float-class { left: 4%; }
+          .triptych-float-canoe { left: 0; }
+          .triptych-float-class { left: 0; }
         }
         @media (max-width: 560px) {
           .triptych-float-canoe, .triptych-float-class { display: none; }
+          .hero-cta-row { flex-direction: column; align-items: stretch; }
         }
 
         /* ── HERO BOTTOM DOCK ── */

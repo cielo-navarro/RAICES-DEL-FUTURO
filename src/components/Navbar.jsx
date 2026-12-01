@@ -171,8 +171,8 @@ export const Navbar = ({ onOpenHelpModal, activeSection }) => {
           background: transparent;
         }
         .nav-bar.floating-pill {
-          max-width: 1240px;
-          padding: 0 1.4rem;
+          max-width: min(1240px, calc(100% - 2rem));
+          padding: 0 1.35rem;
           background: rgba(7, 24, 15, 0.9);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
@@ -213,8 +213,13 @@ export const Navbar = ({ onOpenHelpModal, activeSection }) => {
         .nav-item {
           font-size: 0.82rem; font-weight: 600;
           color: rgba(255, 255, 255, 0.72);
-          padding: 0.42rem 0.68rem; border-radius: 999px;
+          padding: 0.42rem 0.65rem; border-radius: 999px;
+          white-space: nowrap;
           transition: all 0.25s ease;
+        }
+        @media (max-width: 1280px) {
+          .nav-item { font-size: 0.76rem; padding: 0.38rem 0.5rem; }
+          .wordmark-main { font-size: 0.96rem; }
         }
         .nav-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
         .nav-item.active {
