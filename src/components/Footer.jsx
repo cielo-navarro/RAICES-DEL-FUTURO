@@ -166,14 +166,16 @@ export const Footer = ({ onOpenHelpModal }) => {
         .footer-watermark {
           font-family: var(--font-h);
           font-weight: 800;
-          font-size: clamp(2.6rem, 9.5vw, 8.2rem);
-          line-height: 0.9;
+          font-size: clamp(1.65rem, 8.2vw, 8.2rem);
+          line-height: 0.92;
           letter-spacing: -0.04em;
           color: rgba(183, 240, 207, 0.07);
           text-align: center;
           padding: 1.5rem 0;
           border-top: 1px solid rgba(183, 240, 207, 0.1);
           user-select: none;
+          overflow: hidden;
+          max-width: 100%;
         }
         .footer-legal {
           display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;

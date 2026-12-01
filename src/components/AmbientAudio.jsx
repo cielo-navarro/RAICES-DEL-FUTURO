@@ -88,10 +88,15 @@ export const AmbientAudio = () => {
           left: 24px;
           z-index: 990;
         }
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
           .ambient-sound-pill {
-            bottom: 18px;
-            left: 18px;
+            bottom: 14px;
+            left: auto;
+            right: 14px;
+          }
+          .ambient-toggle-btn {
+            padding: 0.48rem 0.85rem;
+            font-size: 0.72rem;
           }
         }
         .ambient-toggle-btn {

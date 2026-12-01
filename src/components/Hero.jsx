@@ -185,7 +185,7 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
             linear-gradient(105deg, rgba(7, 24, 15, 0.96) 0%, rgba(7, 24, 15, 0.85) 52%, rgba(7, 24, 15, 0.72) 100%),
             linear-gradient(180deg, rgba(7, 24, 15, 0.6) 0%, transparent 25%, #07180f 100%);
         }
-        .hero-container { position: relative; z-index: 2; }
+        .hero-container { position: relative; z-index: 2; min-width: 0; width: 100%; }
 
         .hero-main-grid {
           display: grid;
@@ -194,6 +194,7 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
           align-items: center;
           margin-bottom: 4rem;
         }
+        .hero-main-grid > * { min-width: 0; }
         @media (max-width: 1024px) {
           .hero-main-grid { grid-template-columns: 1fr; gap: 3.5rem; }
         }
@@ -359,7 +360,10 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
           padding: 1.6rem 2rem;
           box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
           align-items: center;
+          width: 100%;
+          max-width: 100%;
         }
+        .hero-dock > * { min-width: 0; max-width: 100%; }
         @media (max-width: 980px) {
           .hero-dock { grid-template-columns: 1fr; padding: 1.5rem; }
         }
@@ -375,7 +379,9 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
           .dock-metrics { border-right: none; border-bottom: 1px solid var(--line-dark); padding-right: 0; padding-bottom: 1.25rem; }
         }
         @media (max-width: 768px) {
-          .hero-editorial { padding: 92px 0 3rem; }
+          .hero-editorial { padding: 86px 0 3.5rem; }
+          .hero-display-title { font-size: clamp(2.1rem, 9vw, 3rem); overflow-wrap: break-word; }
+          .hero-eyebrow { max-width: 100%; white-space: normal; }
           .dock-metrics { border-bottom: none; padding-bottom: 0.4rem; }
           .dock-metric-item {
             background: var(--bg-cream);
@@ -388,6 +394,7 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
             overflow-x: auto;
             scrollbar-width: none;
             padding-bottom: 0.2rem;
+            max-width: 100%;
           }
           .sim-pills::-webkit-scrollbar { display: none; }
           .sim-chip { flex: 0 0 auto; }

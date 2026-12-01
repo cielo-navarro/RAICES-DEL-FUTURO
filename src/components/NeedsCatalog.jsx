@@ -168,9 +168,13 @@ export const NeedsCatalog = ({ onDonateItem }) => {
         .cat-pill:hover { border-color: var(--ink); color: var(--ink); }
         .cat-pill.active { background: var(--bg-forest); border-color: var(--bg-forest); color: #ffffff; }
 
-        .comm-select-wrap { display: flex; align-items: center; gap: 0.65rem; }
+        .comm-select-wrap { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
         .comm-select-wrap label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
-        .compact-select { padding: 0.5rem 0.9rem; min-width: 210px; font-size: 0.85rem; }
+        .compact-select { padding: 0.5rem 0.9rem; min-width: 0; width: 210px; max-width: 100%; font-size: 0.85rem; }
+        @media (max-width: 768px) {
+          .comm-select-wrap { width: 100%; }
+          .compact-select { width: 100%; flex: 1; }
+        }
 
         .supply-grid {
           display: grid; grid-template-columns: repeat(3, 1fr);

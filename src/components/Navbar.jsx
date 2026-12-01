@@ -23,16 +23,16 @@ export const Navbar = ({ onOpenHelpModal, activeSection }) => {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { href: '#inicio',       label: 'Inicio' },
-    { href: '#mision',       label: 'Misión' },
+    { href: '#inicio', label: 'Inicio' },
+    { href: '#mision', label: 'Misión' },
     { href: '#ruta-fluvial', label: 'Ruta' },
-    { href: '#comunidades',  label: 'Comunidades' },
-    { href: '#necesidades',  label: 'Útiles' },
+    { href: '#comunidades', label: 'Comunidades' },
+    { href: '#necesidades', label: 'Útiles' },
     { href: '#voluntariado', label: 'Voluntariado' },
-    { href: '#donaciones',   label: 'Donar' },
-    { href: '#campanas',     label: 'Campañas' },
-    { href: '#resultados',   label: 'Resultados' },
-    { href: '#contacto',     label: 'Contacto' },
+    { href: '#donaciones', label: 'Donar' },
+    { href: '#campanas', label: 'Campañas' },
+    { href: '#resultados', label: 'Resultados' },
+    { href: '#contacto', label: 'Contacto' },
   ];
 
   const handleLinkClick = (e, href) => {
