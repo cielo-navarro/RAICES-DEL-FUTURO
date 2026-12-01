@@ -352,3 +352,109 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 }
 
 .w-full { width: 100%; }
+
+/* ── Carruseles Exclusivos en Versión Móvil (<= 768px) ── */
+.mc-controls {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mc-root {
+    position: relative;
+  }
+  .mc-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.9rem !important;
+    padding: 0.25rem 0.15rem 0.65rem !important;
+    margin-bottom: 0 !important;
+    scrollbar-width: none;
+    border: none !important;
+    background: transparent !important;
+  }
+  .mc-track::-webkit-scrollbar {
+    display: none;
+  }
+  .mc-track > * {
+    flex: 0 0 var(--mc-slide-w, 84%) !important;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .mc-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    margin-bottom: 2.2rem;
+    padding: 0 0.15rem;
+  }
+  .mc-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    flex-wrap: wrap;
+  }
+  .mc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: rgba(14, 33, 22, 0.2);
+    transition: all 0.25s var(--ease);
+  }
+  .mc-dot.active {
+    width: 20px;
+    background: var(--bg-forest);
+  }
+  .mc-dark .mc-dot {
+    background: rgba(183, 240, 207, 0.28);
+  }
+  .mc-dark .mc-dot.active {
+    background: var(--c-gold-bright);
+  }
+
+  .mc-arrows {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+  .mc-counter {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-right: 0.2rem;
+  }
+  .mc-dark .mc-counter {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .mc-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line-dark);
+    background: var(--c-white);
+    color: var(--ink);
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(7, 24, 15, 0.08);
+  }
+  .mc-dark .mc-arrow {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(183, 240, 207, 0.3);
+    color: #ffffff;
+  }
+}

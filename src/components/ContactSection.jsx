@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FAQS } from '../data/mockData';
 import { IconMail, IconPhone, IconMapPin, IconCheck } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const ContactSection = () => {
   const [openFaq, setOpenFaq] = useState('faq-1');
@@ -40,8 +41,8 @@ export const ContactSection = () => {
           </p>
         </div>
 
-        {/* Architectural 3-Column Info Strip */}
-        <div className="contact-strip">
+        {/* Architectural 3-Column Info Strip / Mobile Carousel */}
+        <MobileCarousel className="contact-strip" itemCount={3} theme="light" slideWidth="82%">
           <div className="c-cell">
             <div className="c-ico"><IconMapPin size={20} /></div>
             <div>
@@ -66,7 +67,7 @@ export const ContactSection = () => {
               <span>Respuesta garantizada en 24h</span>
             </div>
           </div>
-        </div>
+        </MobileCarousel>
 
         <div className="contact-split">
           {/* Form */}
@@ -174,6 +175,14 @@ export const ContactSection = () => {
         @media (max-width: 860px) {
           .c-cell { border-right: none; border-bottom: 1px solid var(--line-dark); }
           .c-cell:last-child { border-bottom: none; }
+        }
+        @media (max-width: 768px) {
+          .c-cell {
+            background: var(--bg-ivory);
+            border: 1px solid var(--line-dark);
+            border-radius: 18px;
+          }
+          .c-cell:last-child { border-bottom: 1px solid var(--line-dark); }
         }
         .c-ico {
           width: 44px; height: 44px; border-radius: 12px;

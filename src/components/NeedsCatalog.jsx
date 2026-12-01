@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NEED_CATEGORIES, RESOURCE_NEEDS, COMMUNITIES } from '../data/mockData';
 import { IconGift, IconHeart, IconPencil, IconBackpack, IconBook, IconSun, IconGraduation, IconBoat } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const NeedsCatalog = ({ onDonateItem }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -72,8 +73,8 @@ export const NeedsCatalog = ({ onDonateItem }) => {
           </div>
         </div>
 
-        {/* Supply Manifest Cards */}
-        <div className="supply-grid">
+        {/* Supply Manifest Cards / Mobile Carousel */}
+        <MobileCarousel className="supply-grid" itemCount={filteredResources.length} theme="light" slideWidth="84%">
           {filteredResources.map(res => {
             const pct = Math.min(100, Math.round((res.collected / res.goal) * 100));
             const isCritical = res.urgency === 'Crítica';
@@ -124,7 +125,7 @@ export const NeedsCatalog = ({ onDonateItem }) => {
               </div>
             );
           })}
-        </div>
+        </MobileCarousel>
 
         {/* Bottom Physical Dropoff Banner */}
         <div className="acopio-banner">
@@ -153,6 +154,11 @@ export const NeedsCatalog = ({ onDonateItem }) => {
           margin-bottom: 3rem;
         }
         .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        @media (max-width: 768px) {
+          .cat-pills { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; padding-bottom: 0.25rem; }
+          .cat-pills::-webkit-scrollbar { display: none; }
+          .cat-pill { flex: 0 0 auto; }
+        }
         .cat-pill {
           padding: 0.48rem 1rem; border-radius: 999px;
           border: 1px solid var(--line-dark); background: var(--c-white);

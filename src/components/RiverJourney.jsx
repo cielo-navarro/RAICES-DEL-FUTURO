@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { IconBoat, IconHeart, IconMapPin, IconUsers, IconBook } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const RiverJourney = ({ onDonateToStop }) => {
   const [activeStopIndex, setActiveStopIndex] = useState(1);
@@ -111,7 +112,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
             </div>
           </div>
 
-          <div className="stops-row">
+          <MobileCarousel className="stops-row" itemCount={riverStops.length} theme="dark" slideWidth="62%">
             {riverStops.map((stop, idx) => (
               <button
                 key={stop.id}
@@ -124,7 +125,7 @@ export const RiverJourney = ({ onDonateToStop }) => {
                 <span className="node-time">{stop.time}</span>
               </button>
             ))}
-          </div>
+          </MobileCarousel>
         </div>
 
         {/* Field Dispatch Showcase */}

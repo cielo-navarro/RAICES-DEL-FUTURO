@@ -1,6 +1,7 @@
 import React from 'react';
 import { CAMPAIGNS } from '../data/mockData';
 import { IconBoat, IconCalendar, IconHeart } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const CampaignsSection = ({ onParticipateCampaign }) => {
   const steps = [
@@ -25,8 +26,8 @@ export const CampaignsSection = ({ onParticipateCampaign }) => {
           </p>
         </div>
 
-        {/* 4-Step Editorial Process Strip */}
-        <div className="process-ribbon">
+        {/* 4-Step Editorial Process Strip / Mobile Carousel */}
+        <MobileCarousel className="process-ribbon" itemCount={steps.length} theme="light" slideWidth="76%">
           {steps.map(st => (
             <div key={st.step} className="process-step">
               <span className="proc-num">{st.step}</span>
@@ -34,10 +35,10 @@ export const CampaignsSection = ({ onParticipateCampaign }) => {
               <p>{st.desc}</p>
             </div>
           ))}
-        </div>
+        </MobileCarousel>
 
-        {/* Campaigns Cards */}
-        <div className="camp-grid">
+        {/* Campaigns Cards / Mobile Carousel */}
+        <MobileCarousel className="camp-grid" itemCount={CAMPAIGNS.length} theme="light" slideWidth="85%">
           {CAMPAIGNS.map(camp => (
             <article key={camp.id} className="camp-card">
               <div className="camp-media">
@@ -81,7 +82,7 @@ export const CampaignsSection = ({ onParticipateCampaign }) => {
               </div>
             </article>
           ))}
-        </div>
+        </MobileCarousel>
       </div>
 
       <style>{`
@@ -106,6 +107,13 @@ export const CampaignsSection = ({ onParticipateCampaign }) => {
         @media (max-width: 900px) {
           .process-step:nth-child(2) { border-right: none; }
           .process-step { border-bottom: 1px solid var(--line-dark); }
+        }
+        @media (max-width: 768px) {
+          .process-step {
+            background: var(--bg-cream);
+            border: 1px solid var(--line-dark);
+            border-radius: 18px;
+          }
         }
         .proc-num {
           display: block; font-family: var(--font-h); font-style: italic;

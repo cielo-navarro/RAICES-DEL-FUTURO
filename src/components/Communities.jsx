@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { COMMUNITIES } from '../data/mockData';
 import { IconUsers, IconBoat, IconHeart, IconArrowRight } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
   const [selectedCuenca, setSelectedCuenca] = useState('all');
@@ -46,8 +47,8 @@ export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
           ))}
         </div>
 
-        {/* Editorial Poster Grid */}
-        <div className="poster-grid">
+        {/* Editorial Poster Grid / Mobile Carousel */}
+        <MobileCarousel className="poster-grid" itemCount={filteredCommunities.length} theme="light" slideWidth="85%">
           {filteredCommunities.map(comm => (
             <article key={comm.id} className="poster-card">
               {/* Photo Stage */}
@@ -108,7 +109,7 @@ export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
               </div>
             </article>
           ))}
-        </div>
+        </MobileCarousel>
       </div>
 
       <style>{`
@@ -119,6 +120,14 @@ export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
         .basin-bar {
           display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
           margin-bottom: 3rem;
+        }
+        @media (max-width: 768px) {
+          .basin-bar {
+            flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+            padding-bottom: 0.35rem; margin-bottom: 2rem;
+          }
+          .basin-bar::-webkit-scrollbar { display: none; }
+          .basin-pill { flex: 0 0 auto; }
         }
         .basin-pill {
           display: inline-flex; align-items: center; gap: 0.45rem;

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { IconHeart, IconArrowRight, IconSparkles, IconBoat, IconShield } from './Icons';
 import { IMPACT_METRICS } from '../data/mockData';
+import { MobileCarousel } from './MobileCarousel';
 
 export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) => {
   const [counters, setCounters] = useState(IMPACT_METRICS.map(() => 0));
@@ -122,14 +123,14 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
 
         {/* BOTTOM DOCK: Animated Metrics + Tactile Quick Impact Simulator */}
         <div className="hero-dock">
-          <div className="dock-metrics">
+          <MobileCarousel className="dock-metrics" itemCount={IMPACT_METRICS.length} theme="light" slideWidth="58%">
             {IMPACT_METRICS.map((m, idx) => (
               <div key={idx} className="dock-metric-item">
                 <span className="dock-num">{formatCounter(m, counters[idx])}</span>
                 <span className="dock-lbl">{m.label}</span>
               </div>
             ))}
-          </div>
+          </MobileCarousel>
 
           <div className="dock-simulator">
             <div className="sim-top">
@@ -373,7 +374,24 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
         @media (max-width: 980px) {
           .dock-metrics { border-right: none; border-bottom: 1px solid var(--line-dark); padding-right: 0; padding-bottom: 1.25rem; }
         }
-        @media (max-width: 560px) { .dock-metrics { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+          .hero-editorial { padding: 92px 0 3rem; }
+          .dock-metrics { border-bottom: none; padding-bottom: 0.4rem; }
+          .dock-metric-item {
+            background: var(--bg-cream);
+            border: 1px solid var(--line-dark);
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+          }
+          .sim-pills {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 0.2rem;
+          }
+          .sim-pills::-webkit-scrollbar { display: none; }
+          .sim-chip { flex: 0 0 auto; }
+        }
 
         .dock-metric-item { display: flex; flex-direction: column; gap: 0.2rem; }
         .dock-num {

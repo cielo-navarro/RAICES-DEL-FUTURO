@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { IconHeart, IconGift, IconCheck, IconShield } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const DonationSection = ({ onDonationRegistered, preselectedResource }) => {
   const [donationType, setDonationType] = useState('materiales');
@@ -277,7 +278,7 @@ export const DonationSection = ({ onDonationRegistered, preselectedResource }) =
         {/* TAB 2: Economic Sponsorship */}
         {donationType === 'economico' && (
           <div className="eco-flow">
-            <div className="tickets-grid">
+            <MobileCarousel className="tickets-grid" itemCount={donationTiers.length} theme="light" slideWidth="78%">
               {donationTiers.map(tier => {
                 const isSelected = selectedTier === tier.amount && !customAmount;
                 return (
@@ -295,7 +296,7 @@ export const DonationSection = ({ onDonationRegistered, preselectedResource }) =
                   </div>
                 );
               })}
-            </div>
+            </MobileCarousel>
 
             <div className="custom-strip">
               <label htmlFor="custom-soles">¿Prefieres otro monto? Ingresa tu aporte en Soles:</label>
@@ -311,7 +312,7 @@ export const DonationSection = ({ onDonationRegistered, preselectedResource }) =
             <div className="eco-bottom">
               <div className="banks-col">
                 <h4>Cuentas Oficiales (clic para copiar)</h4>
-                <div className="bank-cards">
+                <MobileCarousel className="bank-cards" itemCount={3} theme="light" slideWidth="84%">
                   <div className="bank-item yape" onClick={() => handleCopyAccount('982451092', 'Yape / Plin')}>
                     <div className="b-top">
                       <strong>Yape / Plin</strong>
@@ -338,7 +339,7 @@ export const DonationSection = ({ onDonationRegistered, preselectedResource }) =
                     <div className="b-num">04-032-198420</div>
                     <small>Cuenta corriente provincial</small>
                   </div>
-                </div>
+                </MobileCarousel>
               </div>
 
               <div className="don-form-card">

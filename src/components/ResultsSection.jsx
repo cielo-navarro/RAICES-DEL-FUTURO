@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TESTIMONIALS } from '../data/mockData';
 import { IconCheck, IconClose } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const ResultsSection = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -95,7 +96,7 @@ export const ResultsSection = () => {
             </div>
           </div>
 
-          <div className={`ba-grid ${beforeAfterMode}`}>
+          <MobileCarousel className={`ba-grid ${beforeAfterMode}`} itemCount={4} theme="light" slideWidth="84%">
             {beforeAfterMode === 'antes' ? (
               <>
                 <div className="ba-item red"><span>✕</span><div><strong>1 libro compartido entre 6 niños</strong><p>Turnos para copiar textos a mano en hojas sueltas.</p></div></div>
@@ -111,7 +112,7 @@ export const ResultsSection = () => {
                 <div className="ba-item green"><span><IconCheck size={14} /></span><div><strong>Brigadas pedagógicas fluviales</strong><p>Voluntarios acompañando a los maestros cada trimestre.</p></div></div>
               </>
             )}
-          </div>
+          </MobileCarousel>
         </div>
 
         {/* National Geographic Bento Photo Exhibition */}
@@ -120,7 +121,7 @@ export const ResultsSection = () => {
           <span>Haz clic en cualquier fotografía para ampliar</span>
         </div>
 
-        <div className="bento-gallery">
+        <MobileCarousel className="bento-gallery" itemCount={galleryImages.length} theme="light" slideWidth="84%">
           {galleryImages.map((img, idx) => (
             <div
               key={idx}
@@ -133,7 +134,7 @@ export const ResultsSection = () => {
               <p className="bento-cap">{img.caption}</p>
             </div>
           ))}
-        </div>
+        </MobileCarousel>
 
         {/* Editorial Voices Showcase */}
         <div className="voices-stage">
@@ -247,6 +248,9 @@ export const ResultsSection = () => {
           margin-bottom: 4.5rem;
         }
         @media (max-width: 960px) { .bento-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; } }
+        @media (max-width: 768px) {
+          .bento-tile { height: 270px; }
+        }
         @media (max-width: 540px) { .bento-gallery { grid-template-columns: 1fr; grid-auto-rows: 240px; } }
 
         .bento-tile {

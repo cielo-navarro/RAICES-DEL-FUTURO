@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { IconCheck, IconArrowRight } from './Icons';
+import { MobileCarousel } from './MobileCarousel';
 
 export const Mission = ({ onOpenHelpModal }) => {
   const [narrativeMode, setNarrativeMode] = useState('respuesta'); // 'realidad' | 'respuesta'
@@ -112,7 +113,7 @@ export const Mission = ({ onOpenHelpModal }) => {
         </div>
 
         {/* Architectural Numbered Chapters 01–04 */}
-        <div className="chapters-strip">
+        <MobileCarousel className="chapters-strip" itemCount={chapters.length} theme="light" slideWidth="82%">
           {chapters.map((ch) => (
             <div key={ch.num} className="chapter-cell">
               <span className="chapter-num">{ch.num}</span>
@@ -120,7 +121,7 @@ export const Mission = ({ onOpenHelpModal }) => {
               <p className="chapter-desc">{ch.desc}</p>
             </div>
           ))}
-        </div>
+        </MobileCarousel>
       </div>
 
       <style>{`
@@ -236,7 +237,14 @@ export const Mission = ({ onOpenHelpModal }) => {
           background: var(--bg-ivory);
         }
         @media (max-width: 1024px) { .chapters-strip { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 580px)  { .chapters-strip { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+          .chapter-cell {
+            border: 1px solid var(--line-dark);
+            border-radius: 20px;
+            background: var(--bg-ivory);
+            padding: 1.8rem 1.4rem;
+          }
+        }
 
         .chapter-cell {
           padding: 2.4rem 1.8rem;
