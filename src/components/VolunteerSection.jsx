@@ -350,6 +350,30 @@ export const VolunteerSection = ({ onVolunteerSuccess }) => {
         }
         .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         @media (max-width: 600px) { .form-2col { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+          .vol-split { gap: 1.8rem; }
+          .passport-heading { margin-bottom: 1rem; }
+          .pass-tag { font-size: 0.68rem; padding: 0.25rem 0.7rem; }
+          .passport-heading h3 { font-size: 1.32rem; }
+          .passport-heading p { font-size: 0.82rem; }
+          .passport-card { padding: 1.15rem; border-radius: 18px; margin-bottom: 1.1rem; }
+          .passport-head { padding-bottom: 0.8rem; margin-bottom: 0.9rem; }
+          .pass-seal { width: 32px; height: 32px; }
+          .pass-brand strong { font-size: 0.86rem; }
+          .pass-brand span { font-size: 0.64rem; }
+          .pass-year { font-size: 0.66rem; }
+          .pass-avatar { width: 50px; height: 50px; font-size: 1.45rem; border-radius: 14px; }
+          .pass-details h4 { font-size: 1.08rem; margin-bottom: 0.35rem; }
+          .pass-grid { gap: 1rem; }
+          .pass-grid strong { font-size: 0.78rem; }
+          .passport-mission { padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; }
+          .passport-mission strong { font-size: 0.82rem; }
+          .passport-foot { font-size: 0.68rem; }
+          .v-perk { font-size: 0.8rem; }
+          .vol-form-box { padding: 1.35rem; border-radius: 20px; }
+          .vol-form-box h3 { font-size: 1.3rem; }
+          .vol-form-sub { font-size: 0.82rem; margin-bottom: 1.1rem; }
+        }
       `}</style>
     </section>
   );

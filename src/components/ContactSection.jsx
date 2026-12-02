@@ -232,6 +232,20 @@ export const ContactSection = () => {
         .faq-answer {
           padding-bottom: 1.15rem; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;
         }
+        @media (max-width: 768px) {
+          .c-cell { padding: 1.15rem; gap: 0.75rem; }
+          .c-ico { width: 38px; height: 38px; }
+          .c-cell small { font-size: 0.66rem; }
+          .c-cell strong { font-size: 0.9rem; }
+          .c-cell span { font-size: 0.74rem; }
+          .contact-split { gap: 1.6rem; }
+          .c-form-box, .faq-box { padding: 1.35rem; border-radius: 18px; }
+          .c-form-box h3, .faq-box h3 { font-size: 1.25rem; }
+          .c-sub { font-size: 0.8rem; margin-bottom: 1.1rem; }
+          .faq-trigger { font-size: 0.86rem; padding: 0.88rem 0; }
+          .faq-plus { width: 24px; height: 24px; font-size: 0.85rem; }
+          .faq-answer { font-size: 0.8rem; line-height: 1.5; padding-bottom: 0.9rem; }
+        }
       `}</style>
     </section>
   );

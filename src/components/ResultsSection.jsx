@@ -289,9 +289,29 @@ export const ResultsSection = () => {
           box-shadow: var(--shadow-editorial);
         }
         @media (max-width: 860px) { .voices-stage { grid-template-columns: 1fr; padding: 2.2rem; gap: 2rem; } }
-        @media (max-width: 600px) {
-          .ba-panel { padding: 1.35rem; }
-          .voices-stage { padding: 1.45rem; gap: 1.5rem; }
+        @media (max-width: 768px) {
+          .ba-panel { padding: 1.25rem; border-radius: 18px; margin-bottom: 2.5rem; }
+          .ba-bar { padding-bottom: 1rem; margin-bottom: 1.15rem; }
+          .ba-bar h3 { font-size: 1.22rem; }
+          .ba-tab { padding: 0.45rem 0.85rem; font-size: 0.74rem; }
+          .ba-item { padding: 0.95rem 1rem; }
+          .ba-item strong { font-size: 0.88rem; }
+          .ba-item p { font-size: 0.78rem; }
+          .bento-head { margin-bottom: 1.1rem; }
+          .bento-head h3 { font-size: 1.38rem; }
+          .bento-head span { font-size: 0.76rem; }
+          .bento-tile { height: 220px; border-radius: 16px; }
+          .bento-loc { font-size: 0.66rem; padding: 0.22rem 0.6rem; }
+          .bento-cap { font-size: 0.76rem; }
+          .voices-stage { padding: 1.35rem; gap: 1.25rem; border-radius: 20px; }
+          .voices-kicker { font-size: 0.68rem; margin-bottom: 0.6rem; }
+          .voices-quote { font-size: 1rem; line-height: 1.48; margin-bottom: 1.15rem; }
+          .voice-pill { font-size: 0.72rem; padding: 0.36rem 0.75rem; }
+          .voices-author-card { padding: 1.15rem; border-radius: 16px; gap: 0.7rem; }
+          .voices-author-card img { width: 62px; height: 62px; }
+          .voices-author-card strong { font-size: 0.98rem; }
+          .voices-author-card span { font-size: 0.74rem; }
+          .voices-author-card small { font-size: 0.68rem; }
         }
 
         .voices-kicker {

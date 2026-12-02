@@ -46,6 +46,10 @@ export const MarqueeStrip = () => {
           font-weight: 800;
           letter-spacing: 0.14em;
         }
+        @media (max-width: 768px) {
+          .editorial-ticker { padding: 0.62rem 0; }
+          .ticker-segment { font-size: 0.68rem; letter-spacing: 0.1em; gap: 1.1rem; padding-right: 1.1rem; }
+        }
         .ticker-star { color: var(--c-terracotta-dk); font-size: 0.85rem; }
       `}</style>
     </div>

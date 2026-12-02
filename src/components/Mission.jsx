@@ -238,12 +238,28 @@ export const Mission = ({ onOpenHelpModal }) => {
         }
         @media (max-width: 1024px) { .chapters-strip { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) {
+          .manifesto-spread { gap: 1.6rem; margin-bottom: 2.2rem; }
+          .arch-photo-card { border-radius: 20px; }
+          .photo-stat-overlay { bottom: 0.75rem; left: 0.75rem; right: 0.75rem; padding: 0.75rem 0.95rem; gap: 0.75rem; border-radius: 14px; }
+          .stat-huge { font-size: 2rem; }
+          .photo-stat-overlay p { font-size: 0.74rem; line-height: 1.3; }
+          .manifesto-switcher { margin-bottom: 1.1rem; }
+          .sw-tab { padding: 0.48rem 0.85rem; font-size: 0.75rem; }
+          .manifesto-panel h3 { font-size: 1.35rem; margin-bottom: 0.55rem; }
+          .panel-intro { font-size: 0.88rem; line-height: 1.55; margin-bottom: 1rem; }
+          .panel-points { gap: 0.65rem; margin-bottom: 1.35rem; }
+          .panel-points li { font-size: 0.84rem; gap: 0.55rem; }
+          .manifesto-quote { padding-top: 1.1rem; gap: 0.9rem; }
+          .manifesto-quote p { font-size: 0.96rem; }
           .chapter-cell {
             border: 1px solid var(--line-dark);
             border-radius: 20px;
             background: var(--bg-ivory);
-            padding: 1.8rem 1.4rem;
+            padding: 1.35rem 1.2rem;
           }
+          .chapter-num { font-size: 1.85rem; margin-bottom: 0.65rem; }
+          .chapter-title { font-size: 1rem; }
+          .chapter-desc { font-size: 0.8rem; }
         }
 
         .chapter-cell {

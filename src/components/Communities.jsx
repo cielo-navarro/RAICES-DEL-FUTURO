@@ -247,6 +247,19 @@ export const Communities = ({ onSelectCommunity, onDonateToCommunity }) => {
           padding: 0.65rem 0.75rem;
           font-size: 0.8rem;
         }
+        @media (max-width: 768px) {
+          .basin-pill { padding: 0.48rem 0.9rem; font-size: 0.76rem; }
+          .poster-media { height: 225px; }
+          .p-cuenca, .p-urgency { font-size: 0.68rem; padding: 0.25rem 0.65rem; }
+          .p-school { font-size: 0.68rem; }
+          .p-name { font-size: 1.15rem; }
+          .p-students { font-size: 0.72rem; }
+          .poster-manifest { padding: 1.05rem 1.1rem 1.15rem; gap: 0.7rem; }
+          .p-desc { font-size: 0.8rem; line-height: 1.48; }
+          .p-need-chip { font-size: 0.68rem; padding: 0.2rem 0.5rem; }
+          .p-meta-line { font-size: 0.72rem; padding-top: 0.5rem; }
+          .p-actions .btn { font-size: 0.74rem; padding: 0.56rem 0.6rem; }
+        }
       `}</style>
     </section>
   );

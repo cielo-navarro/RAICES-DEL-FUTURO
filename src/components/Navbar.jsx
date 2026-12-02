@@ -306,9 +306,9 @@ export const Navbar = ({ onOpenHelpModal, activeSection }) => {
         .mobile-menu-list { display: flex; flex-direction: column; margin-bottom: 1.5rem; }
         .mobile-nav-link {
           display: flex; align-items: center; justify-content: space-between;
-          padding: 0.8rem 0.65rem;
+          padding: 0.72rem 0.6rem;
           border-bottom: 1px solid rgba(183, 240, 207, 0.1);
-          font-family: var(--font-h); font-size: 1.22rem; color: rgba(255, 255, 255, 0.88);
+          font-family: var(--font-h); font-size: 1.06rem; color: rgba(255, 255, 255, 0.88);
           border-radius: 12px;
           transition: all 0.2s ease;
         }

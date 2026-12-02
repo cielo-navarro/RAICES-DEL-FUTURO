@@ -274,6 +274,24 @@ export const NeedsCatalog = ({ onDonateItem }) => {
         .acopio-copy h4 { color: #ffffff; font-size: 1.35rem; margin-bottom: 0.35rem; }
         .acopio-copy p { color: rgba(255, 255, 255, 0.8); font-size: 0.96rem; line-height: 1.6; }
         .acopio-copy strong { color: var(--c-gold-bright); }
+        @media (max-width: 768px) {
+          .manifest-controls { padding: 0.85rem 1rem; border-radius: 16px; margin-bottom: 1.65rem; gap: 0.75rem; }
+          .cat-pill { font-size: 0.74rem; padding: 0.4rem 0.8rem; }
+          .comm-select-wrap label { font-size: 0.76rem; }
+          .compact-select { font-size: 0.8rem; padding: 0.45rem 0.75rem; }
+          .supply-card { padding: 1.2rem; border-radius: 18px; }
+          .supply-icon { width: 40px; height: 40px; border-radius: 12px; }
+          .cost-tag, .urg-tag { font-size: 0.68rem; padding: 0.2rem 0.58rem; }
+          .supply-title { font-size: 1.04rem; }
+          .supply-desc { font-size: 0.8rem; line-height: 1.48; margin-bottom: 0.9rem; }
+          .supply-meter { padding: 0.7rem 0.85rem; margin-bottom: 0.9rem; }
+          .meter-head { font-size: 0.74rem; }
+          .dest-pill { font-size: 0.68rem; }
+          .acopio-banner { padding: 1.35rem; gap: 0.95rem; border-radius: 18px; }
+          .acopio-ico { width: 46px; height: 46px; }
+          .acopio-copy h4 { font-size: 1.06rem; }
+          .acopio-copy p { font-size: 0.82rem; line-height: 1.5; }
+        }
       `}</style>
     </section>
   );

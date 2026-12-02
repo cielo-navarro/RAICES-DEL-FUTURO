@@ -183,6 +183,22 @@ export const Footer = ({ onOpenHelpModal }) => {
           border-top: 1px solid rgba(183, 240, 207, 0.1);
           font-size: 0.78rem; color: rgba(255, 255, 255, 0.42);
         }
+        @media (max-width: 768px) {
+          .footer-callout { padding: 2.2rem 0; }
+          .callout-inner { gap: 1.25rem; }
+          .callout-tag { font-size: 0.66rem; }
+          .callout-inner h3 { font-size: 1.28rem; line-height: 1.2; }
+          .footer-main { padding: 2.6rem 0 2rem; }
+          .footer-grid { gap: 1.65rem; margin-bottom: 2rem; }
+          .f-logo strong { font-size: 0.98rem; }
+          .f-logo span { font-size: 0.68rem; }
+          .f-desc { font-size: 0.8rem; line-height: 1.55; margin-bottom: 0.9rem; }
+          .f-trust { font-size: 0.68rem; }
+          .f-col h5 { font-size: 0.78rem; margin-bottom: 0.7rem; }
+          .f-col a, .f-contact div { font-size: 0.8rem; }
+          .footer-watermark { padding: 1rem 0; }
+          .footer-legal { font-size: 0.7rem; gap: 0.5rem; }
+        }
       `}</style>
     </footer>
   );

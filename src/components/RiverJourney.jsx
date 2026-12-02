@@ -319,6 +319,27 @@ export const RiverJourney = ({ onDonateToStop }) => {
           padding-top: 0.75rem; border-top: 1px solid var(--line-dark);
         }
         .d-teacher { font-size: 0.86rem; color: var(--ink-muted); }
+
+        @media (max-width: 768px) {
+          .nautical-track { margin-bottom: 1.35rem; }
+          .track-rail { margin: 1rem 0 1.4rem; }
+          .track-boat { width: 34px; height: 34px; }
+          .stop-node { padding: 0.72rem 0.82rem; }
+          .node-name { font-size: 0.78rem; }
+          .node-time { font-size: 0.66rem; }
+          .dispatch-card { border-radius: 20px; }
+          .dispatch-photo { min-height: 215px; height: 215px; }
+          .dispatch-photo-tag { font-size: 0.7rem; padding: 0.35rem 0.75rem; bottom: 0.75rem; left: 0.75rem; }
+          .dispatch-body { padding: 1.25rem; gap: 0.85rem; }
+          .dispatch-badge { font-size: 0.68rem; padding: 0.24rem 0.7rem; }
+          .dispatch-coord { font-size: 0.7rem; }
+          .dispatch-title { font-size: 1.32rem; }
+          .dispatch-quote { font-size: 0.88rem; padding-left: 0.75rem; }
+          .dispatch-meta-grid { padding: 0.85rem; gap: 0.65rem; }
+          .d-meta small { font-size: 0.66rem; }
+          .d-meta strong { font-size: 0.8rem; }
+          .d-teacher { font-size: 0.78rem; }
+        }
       `}</style>
     </section>
   );

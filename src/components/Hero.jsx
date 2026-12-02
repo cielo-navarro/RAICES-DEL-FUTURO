@@ -381,16 +381,28 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
           .dock-metrics { border-right: none; border-bottom: 1px solid var(--line-dark); padding-right: 0; padding-bottom: 1.25rem; }
         }
         @media (max-width: 768px) {
-          .hero-editorial { padding: 86px 0 3.5rem; }
-          .hero-display-title { font-size: clamp(2.1rem, 9vw, 3rem); overflow-wrap: break-word; }
-          .hero-eyebrow { max-width: 100%; white-space: normal; }
-          .dock-metrics { border-bottom: none; padding-bottom: 0.4rem; }
+          .hero-editorial { padding: 82px 0 3rem; min-height: auto; }
+          .hero-main-grid { gap: 2rem; margin-bottom: 2rem; }
+          .hero-eyebrow { font-size: 0.68rem; padding: 0.35rem 0.8rem; margin-bottom: 1rem; max-width: 100%; white-space: normal; }
+          .hero-display-title { font-size: clamp(1.9rem, 7.8vw, 2.55rem); line-height: 1.05; margin-bottom: 0.95rem; overflow-wrap: break-word; }
+          .hero-lead { font-size: 0.92rem; line-height: 1.58; margin-bottom: 1.4rem; }
+          .hero-cta-row { margin-bottom: 1.15rem; gap: 0.75rem; }
+          .hero-proof-row { font-size: 0.74rem; gap: 0.55rem; }
+          .triptych-main-arch { max-width: 320px; aspect-ratio: 4 / 3.8; border-radius: 150px 150px 22px 22px; }
+          .triptych-caption-bar { padding: 1.6rem 1.1rem 1rem; }
+          .triptych-caption-bar p { font-size: 0.86rem; }
+          .hero-dock { padding: 1.05rem; gap: 1rem; border-radius: 18px; }
+          .dock-metrics { border-bottom: none; padding-bottom: 0.35rem; }
           .dock-metric-item {
             background: var(--bg-cream);
             border: 1px solid var(--line-dark);
             border-radius: 14px;
-            padding: 0.9rem 1rem;
+            padding: 0.8rem 0.9rem;
           }
+          .dock-num { font-size: 1.55rem; }
+          .dock-lbl { font-size: 0.7rem; }
+          .sim-tag { font-size: 0.66rem; }
+          .sim-price { font-size: 1.25rem; }
           .sim-pills {
             flex-wrap: nowrap;
             overflow-x: auto;
@@ -399,7 +411,8 @@ export const Hero = ({ onOpenHelpModal, onExploreCommunities, onQuickPledge }) =
             max-width: 100%;
           }
           .sim-pills::-webkit-scrollbar { display: none; }
-          .sim-chip { flex: 0 0 auto; }
+          .sim-chip { flex: 0 0 auto; font-size: 0.7rem; padding: 0.32rem 0.62rem; }
+          .sim-footer p { font-size: 0.76rem; }
         }
 
         .dock-metric-item { display: flex; flex-direction: column; gap: 0.2rem; }

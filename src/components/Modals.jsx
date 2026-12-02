@@ -197,7 +197,11 @@ export const CommunityModal = ({ community, onClose, onDonateToCommunity }) => {
             gap: 1rem;
           }
           @media (max-width: 580px) {
-            .modal-body-content { padding: 1.35rem 1.35rem 1.65rem; }
+            .modal-header-visual { height: 180px; }
+            .modal-body-content { padding: 1.25rem 1.25rem 1.5rem; }
+            .modal-comm-name { font-size: 1.25rem; }
+            .modal-school-name { font-size: 0.8rem; }
+            .modal-comm-desc, .wishlist-text { font-size: 0.84rem; }
             .modal-title-row { flex-direction: column; gap: 0.5rem; }
             .modal-actions-row { flex-direction: column-reverse; }
             .modal-actions-row .btn { width: 100%; }
@@ -342,14 +346,18 @@ export const HelpModal = ({ isOpen, onClose, onSelectOption }) => {
             color: var(--color-forest);
           }
           @media (max-width: 600px) {
-            .help-modal-box { padding: 1.5rem 1.25rem; }
-            .help-modal-header h2 { font-size: 1.55rem; }
+            .help-modal-box { padding: 1.4rem 1.15rem; }
+            .help-modal-header { margin-bottom: 1.35rem; }
+            .help-modal-header h2 { font-size: 1.38rem; }
+            .help-modal-header p { font-size: 0.86rem; }
             .help-opt-card {
-              padding: 1.15rem;
-              grid-template-columns: 44px 1fr;
-              column-gap: 0.9rem;
+              padding: 1rem;
+              grid-template-columns: 42px 1fr;
+              column-gap: 0.85rem;
             }
-            .opt-icon-circle { width: 44px; height: 44px; border-radius: 12px; }
+            .help-opt-card h3 { font-size: 1.04rem; }
+            .help-opt-card p, .opt-btn-text { font-size: 0.8rem; }
+            .opt-icon-circle { width: 42px; height: 42px; border-radius: 12px; }
           }
         `}</style>
       </div>
@@ -519,8 +527,11 @@ export const VolunteerBadgeModal = ({ volunteerData, onClose }) => {
             gap: 0.65rem;
           }
           @media (max-width: 540px) {
-            .badge-modal-box { padding: 1.35rem; }
-            .badge-visual-card { padding: 1.25rem; }
+            .badge-modal-box { padding: 1.25rem; }
+            .badge-visual-card { padding: 1.15rem; margin-bottom: 1.25rem; }
+            .volunteer-name-display { font-size: 1.22rem; }
+            .badge-modal-text h3 { font-size: 1.18rem; }
+            .badge-modal-text p { font-size: 0.84rem; margin-bottom: 1.1rem; }
             .badge-detail-row { flex-direction: column; gap: 0.15rem; }
           }
         `}</style>

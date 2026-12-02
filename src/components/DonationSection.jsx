@@ -525,6 +525,39 @@ export const DonationSection = ({ onDonationRegistered, preselectedResource }) =
 
         .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         @media (max-width: 600px) { .form-2col { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+          .don-switcher { width: 100%; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.4rem; }
+          .don-tab { padding: 0.62rem 0.55rem; font-size: 0.74rem; justify-content: center; text-align: center; gap: 0.35rem; }
+          .preselected-pill { font-size: 0.8rem; padding: 0.55rem 0.9rem; margin-bottom: 1.25rem; }
+          .don-success { padding: 1rem 1.15rem; font-size: 0.82rem; }
+          .don-split, .eco-bottom { gap: 1.5rem; }
+          .acopio-col h3, .banks-col h4 { font-size: 1.25rem; }
+          .acopio-sub { font-size: 0.82rem; margin-bottom: 1rem; }
+          .dropoff-card { padding: 0.95rem 1.05rem; border-radius: 14px; }
+          .drop-city, .drop-open { font-size: 0.68rem; }
+          .dropoff-card strong { font-size: 0.92rem; }
+          .dropoff-card p { font-size: 0.78rem; }
+          .trust-box { padding: 1rem 1.1rem; border-radius: 14px; }
+          .trust-box strong { font-size: 0.86rem; }
+          .trust-box p { font-size: 0.76rem; }
+          .impact-ticket { padding: 1.15rem; border-radius: 16px; }
+          .ticket-price { font-size: 1.65rem; margin-bottom: 0.45rem; }
+          .impact-ticket h4 { font-size: 0.94rem; }
+          .impact-ticket p { font-size: 0.78rem; margin-bottom: 0.65rem; }
+          .ticket-check { font-size: 0.7rem; }
+          .custom-strip { padding: 0.85rem 1rem; margin-bottom: 1.5rem; }
+          .custom-strip label { font-size: 0.8rem; }
+          .bank-item { padding: 0.95rem 1.05rem; border-radius: 14px; }
+          .b-top strong { font-size: 0.86rem; }
+          .b-num { font-size: 1rem; }
+          .bank-item small { font-size: 0.7rem; }
+          .don-form-card { padding: 1.35rem; border-radius: 18px; }
+          .don-form-card h4 { font-size: 1.22rem; }
+          .df-sub { font-size: 0.8rem; margin-bottom: 1.1rem; }
+          .pledge-total { padding: 0.75rem 1rem; }
+          .pledge-total span { font-size: 0.8rem; }
+          .pledge-total strong { font-size: 1.32rem; }
+        }
       `}</style>
     </section>
   );

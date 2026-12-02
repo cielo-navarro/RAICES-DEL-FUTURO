@@ -181,6 +181,23 @@ export const CampaignsSection = ({ onParticipateCampaign }) => {
         .camp-bar-track { height: 7px; background: var(--bg-sand); border-radius: 999px; overflow: hidden; margin-bottom: 0.4rem; }
         .camp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--c-emerald), var(--c-gold)); border-radius: 999px; }
         .camp-bar-wrap small { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.35; display: block; }
+        @media (max-width: 768px) {
+          .process-step { padding: 1.2rem 1.05rem; }
+          .proc-num { font-size: 1.45rem; margin-bottom: 0.45rem; }
+          .process-step h4 { font-size: 0.95rem; }
+          .process-step p { font-size: 0.78rem; }
+          .camp-media { height: 180px; }
+          .camp-pill { font-size: 0.68rem; padding: 0.24rem 0.62rem; }
+          .camp-pct-badge { font-size: 1.35rem; }
+          .camp-body { padding: 1.15rem; gap: 0.65rem; }
+          .camp-dates { font-size: 0.72rem; }
+          .camp-title { font-size: 1.06rem; }
+          .camp-desc { font-size: 0.8rem; line-height: 1.48; }
+          .camp-route-box { padding: 0.65rem 0.8rem; }
+          .camp-route-box strong { font-size: 0.76rem; }
+          .camp-route-box span { font-size: 0.7rem; }
+          .camp-bar-wrap small { font-size: 0.7rem; }
+        }
       `}</style>
     </section>
   );
